@@ -1,0 +1,167 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "FulcrumSec"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 8700000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 8700000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "02FBB5D3-1884-43D2-8374-688D4733A966",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24297\nVictim: Manchester Airports Group (MAG), operator of Manchester, London Stansted and East Midlands airports, UK. Issue NAICS 48-49 / 4881 refined to 488119 (Other airport operations). Employee count coded Large: Wikipedia gives ~40,000, but that matches its count of all airport workers at the three sites (41,350), not MAG's direct staff, so no exact bucket was chosen.\nTemplate Malware-ext-Ransomware-databreach NOT applied: no source reports malware or encryption. tech-insider describes data-theft extortion without encryption, and MAG reported no operational disruption. Coded as hack-and-extort instead (no action.malware, no Software installation / Obscuration / Interruption). tech-insider says MAG briefly routed Manage My Booking customers to phone support; not coded as an availability impact (single lower-tier source, unclear cause).\nAction (attacker-sourced, NOT confirmed by MAG): FulcrumSec says it used airport-specific Iterable admin/API keys hard-coded in the client-side JavaScript of the three airport websites to pull the data. Coded hacking Use of stolen creds, vector Web application, per the attacker-claim rule. Exploit misconfig would also be defensible for the exposed keys. MAG says the data sat in a third-party database; Iterable (marketing SaaS) itself was not breached, so MAG stays the victim and no Partner vector is coded. Extortion: MAG confirmed a ransom demand for returning/not releasing the data, which it refused (amount not disclosed) -> social Extortion (target/vector Unknown), P - Unknown, integrity Alter behavior despite the refusal. FulcrumSec published ~550 GB in early September -> data_abuse Yes - Data ransomed.\nAssets: S - Database (third-party customer database per MAG), S - Web application (airport websites carrying the keys / Iterable API); cloud External Cloud Asset(s).\nActor: FulcrumSec claimed the attack (~Aug 29 to BleepingComputer, Sep 1 per tech-insider); MAG said it knows who is responsible and informed law enforcement. Data-theft extortion crew -> Organized crime, Financial; country Unknown. The issue text says the attacker had not claimed the incident; that was true only as of the earliest reports.\nData: MAG confirms email addresses, phone numbers, vehicle registrations and postcodes from car park, lounge, Fast Track and Wi-Fi sign-ups; no payment data. FulcrumSec and HIBP add names, home towns, IP addresses, user agents, purchases and SMS messages -> Personal. Amount and data_total 8,700,000 (MAG's figure for affected customers); HIBP counts ~8.8M email addresses and FulcrumSec 8,672,291 profiles. data_victim Customer.\nTimeline: unauthorized access began the weekend of Aug 22-23, 2026; MAG discovered it Aug 25 and disclosed Aug 27 (ICO and NCSC notified). Incident coded 2026-08-22, discovery 3 days. dbir_year 2027.\nDiscovery: tech-insider says MAG found the intrusion internally on Aug 25 -> internal Unknown (how not stated).\nConfidence Medium: MAG confirmed the breach, the data and the ransom demand, and reputable outlets (BBC via AeroTime, BleepingComputer, Security Affairs, HIBP) report it, but the access method is attacker-claimed. Sources: tech-insider and AeroTime (issue); added Security Affairs (two articles). BleepingComputer's article could not be fetched; its content is covered by Security Affairs.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-16T18:49:45Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds: Iterable API keys from website JavaScript (attacker claim)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer data for ~8.7M people exfiltrated"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: ransom demand refused, ~550 GB published"
+      }
+    ],
+    "github": "24297",
+    "master_id": "02FBB5D3-1884-43D2-8374-688D4733A966",
+    "modified": "2026-11-19T22:00:00Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://tech-insider.org/mag-rejects-ransom-manchester-airport-breach-2026/; https://www.aerotime.aero/articles/manchester-stansted-airport-hackers-ransom-cyber-attack; https://securityaffairs.com/198143/cyber-crime/extortion-group-fulcrumsec-claims-86gb-manchester-airports-group-data-theft.html; https://securityaffairs.com/198447/data-breach/crooks-behind-manchester-airports-group-hack-leaked-data-of-8-8-million-people.html",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Over the weekend of August 22-23, 2026 attackers accessed a third-party database holding customer data from Manchester Airports Group's car park, lounge, Fast Track and Wi-Fi services at Manchester, London Stansted and East Midlands airports. MAG found the intrusion on August 25 and disclosed on August 27 that about 8.7 million customers' email addresses, phone numbers, vehicle registrations and postcodes were taken. The extortion group FulcrumSec, which says it used Iterable API keys exposed in the airport websites' JavaScript, demanded a ransom; MAG refused and the group published about 550 GB of data.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 3
+    },
+    "incident": {
+      "day": 22,
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "GB"
+    ],
+    "employee_count": "Large",
+    "government": [
+      "NA"
+    ],
+    "industry": "488119",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Manchester Airports Group"
+  }
+}

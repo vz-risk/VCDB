@@ -1,0 +1,158 @@
+{
+  "action": {
+    "hacking": {
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "Icarus"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 847990,
+          "variety": "Personal"
+        },
+        {
+          "amount": 847990,
+          "variety": "Sensitive Personal"
+        },
+        {
+          "amount": 722403,
+          "variety": "Payment"
+        },
+        {
+          "variety": "Bank"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "3BDB3D16-BC35-4972-9EA2-85E401A2537B",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23468\nVictim: The Credit Pros International Corp., a US credit repair / credit monitoring fintech. Issue label NAICS 51 (Information) does not fit the business; coded 812990 (All Other Personal Services; NAICS index 'credit rating correction service' / credit repair). This is a sector change, not a refinement - reviewer may revert to 51. Employee count ~313 (Revelio Labs, March 2026) -> 101 to 1000. HQ state not confirmed -> omitted.\nTemplate Hacking-ext-unknown. Kept hacking variety Unknown. Actor Icarus (described as a ransomware/extortion group by SOCRadar/DeXpose) posted the company on its leak site on 16 June 2026 claiming access to the company's Salesforce instance and ~263 MB of data, with a 'Pay or leak!' demand -> actor.external name Icarus, variety Organized crime, motive Financial; action.social Extortion (target/vector Unknown) with integrity Alter behavior and P - Unknown. Hacking vector Web application and asset S - Web application (Salesforce SaaS) with cloud External Cloud Asset(s) - these come from the attacker claim only (not victim-confirmed). No encryption reported -> no malware coded.\nsecurity_incident Suspected and data_disclosure Potentially: every detail comes from the attacker's leak-site post and from law-firm solicitation ads (Ahdoot & Wolfson, Edelson Lechtzin) that repeat it; no statement, AG filing, or notice from The Credit Pros was found and SOCRadar says it could not verify the listing. Upgrade to Confirmed/Yes if a victim notice appears. Because disclosure is not confirmed, no Exfiltrate result and no data_abuse coded.\nData (attacker-claimed file list via DeXpose): 02_contacts_ssn.csv 847,990 lines (names, DOB, SSN, contact info, addresses), 03_creditcards.csv 722,403 lines and 01_input_fullcards.csv 51,691 lines (full card data incl. CVV/expiry), 04_leads.csv 3,598 lines; also bank account numbers and bank names. Coded Personal 847990, Sensitive Personal 847990, Payment 722403, Bank (no count). data_total omitted: lines across files overlap and are not a count of people; Ahdoot & Wolfson's 'over 800,000' matches the contacts file. data_victim Customer and Employee (law firm says current and former customers and employees). State Stored.\nTimeline: actual intrusion date unknown; leak post 16 June 2026 -> incident 2026-06 (attack date could be earlier). dbir_year 2027. Discovery: Actor disclosure.\nSOCRadar also saw stealer-log credentials for the company's domain (June 3-15 2026) but says they do not conclusively link to Icarus - not coded.\nConfidence Low: single attacker claim, no victim confirmation, sources are law-firm ads and threat-intel/leak trackers.\nSources: issue link (Ahdoot & Wolfson); Edelson Lechtzin release (American Press syndication); SOCRadar; DeXpose; ransomware.live.",
+    "created": "2026-10-16T18:50:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Claimed access to Salesforce instance; method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Claimed theft of ~263 MB of customer data"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: pay or leak demand on leak site"
+      }
+    ],
+    "github": "23468",
+    "master_id": "3BDB3D16-BC35-4972-9EA2-85E401A2537B",
+    "modified": "2026-10-16T18:50:41Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.ahdootwolfson.com/blog/the-credit-pros-data-breach-class-action-investigation/; https://smb.americanpress.com/article/The-Credit-Pros-Data-Breach-Edelson-Lechtzin-LLP-Launches-Investigation-Into-Exposure-of-Personal-Information/6a336ced564d536c69a5236e; https://socradar.io/data-breach/the-credit-pros-icarus-ransomware-2026/; https://www.dexpose.io/?p=35820; https://www.ransomware.live/id/dGhlY3JlZGl0cHJvcy5jb21ASWNhcnVz",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On 16 June 2026 the Icarus extortion group listed The Credit Pros, a US credit repair and monitoring company, on its leak site, claiming it had accessed the company's Salesforce instance and stolen about 263 MB of data, and demanding payment ('Pay or leak!'). The claimed files include about 848,000 contact records with Social Security numbers and dates of birth and about 722,000 payment card records, plus bank account details, affecting customers and employees. The company has not publicly confirmed the breach; law firms opened class-action investigations.",
+  "timeline": {
+    "incident": {
+      "month": 6,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "812990",
+    "region": [
+      "019021"
+    ],
+    "victim_id": "The Credit Pros"
+  }
+}

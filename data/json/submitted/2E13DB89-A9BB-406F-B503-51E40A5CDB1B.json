@@ -1,0 +1,161 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "social": {
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Phishing"
+      ],
+      "vector": [
+        "Phone"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      },
+      {
+        "variety": "P - End-user or employee"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 570000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Sensitive Personal"
+        },
+        {
+          "variety": "Bank"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 570000,
+      "data_victim": [
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "2E13DB89-A9BB-406F-B503-51E40A5CDB1B",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23512\nVictim: AssetMark, Inc. (Concord, CA), a turnkey asset management platform / registered investment adviser serving independent financial advisors (owned by GTCR since 2024). Issue label NAICS 52 (body says 5239); refined to 523920 (Portfolio Management) since AssetMark's business is managed-account portfolio management for advisors' clients (NAICS 2022 equivalent 523940). Employee count ~1,175 (Revelio Labs, March 2026) -> 1001 to 10000.\nTemplate Hacking-ext-unknown. Deviations: the state AG notices (NE, RI, CA) say AssetMark 'identified suspicious activity associated with certain employee login credentials' and an unauthorized user accessed and downloaded files, and that AssetMark reset employee credentials -> hacking variety Use of stolen creds (not Unknown). How the credentials were obtained: ThinkAdvisor (30 Jun 2026, paywalled; only headline/summary readable) headline 'AssetMark Reports Voice Phishing Attack', and the Westlaw secondary-source headline in the issue comment says 'Phishing attack led to data breach at AssetMark, suit alleges'; OpenClassActions also reports a phishing attack that compromised an employee account. Coded action.social Phishing, vector Phone (voice phishing), target End-user or employee (role not stated), with integrity Alter behavior and asset P - End-user or employee. The phone vector rests on the ThinkAdvisor headline only - reviewer may prefer vector Unknown. Hacking vector Unknown (which system the credentials were used on is not stated, no evidence of a web app) -> asset S - Unknown instead of the template's S - Web application. Cloud Unknown.\nActor: external, unknown variety; no group named, no ransom/extortion or sale reported -> motive Unknown.\nData: ~570,000 individuals per AG filings (OpenClassActions citing MA OCABR filing 2026-962; issue body). Elements: names, SSNs, financial account numbers, government ID numbers, some addresses and tax ID numbers (varied by person) -> Personal (570000), Sensitive Personal, Bank (no per-type counts). Employee login credentials also compromised -> Credentials (data_victim Employee). data_total 570000 = individuals notified. Encryption not stated -> Stored. data_abuse not coded (no reported misuse). RI AG supplemental notice: 1,644 RI residents (up from 850 initially).\nTimeline: unauthorized access and download occurred and was detected 15 May 2026; affected people identified ~18 May; letters mailed from ~11-18 June 2026. Incident 2026-05-15; discovery same day (0 days). Discovery internal (AssetMark identified suspicious login activity; detection control not stated -> Unknown). dbir_year 2027.\nNot the same as a separate, smaller (~9,000 people) spring 2026 incident at affiliate AssetMark Trust Company mentioned by OpenClassActions. Rankiteo's page titled 'AssetMark Reports Voice Phishing Attack' actually describes Mariner Wealth Advisors and was not used.\nConfidence Medium: actor/asset/attribute and stolen-credential use are confirmed by official notices, but the phishing (and especially phone) vector comes from headlines and a lawsuit allegation only.\nSources: issue press-release link (mymalonetelegram; fetch failed, syndicated Edelson Lechtzin release); CA AG listing; Westlaw headline (site blocked, headline only); NE AG notice PDF; RI AG supplemental notice; OpenClassActions; ThinkAdvisor.",
+    "created": "2026-10-16T18:50:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Employee phished (reportedly by phone) for login credentials"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Use of stolen creds to access and download customer files"
+      }
+    ],
+    "github": "23512",
+    "master_id": "2E13DB89-A9BB-406F-B503-51E40A5CDB1B",
+    "modified": "2026-10-16T18:50:41Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.mymalonetelegram.com/online_features/press_releases/assetmark-inc-llc-data-breach-alert-edelson-lechtzin-llp-launches-investigation-into-exposure-of-personal/article_a08e695b-dedd-508f-91dd-0cb7e15715cd.html; https://content.next.westlaw.com/Document/I9da84fd269b011f1b9808e3446c867d1/View/FullText.html?transitionType=Default&contextData=(sc.Default); https://oag.ca.gov/ecrime/databreach/reports/sb24-625610; https://nebraska.gov/ago/data-breach/documents/5c2e7b66-1909-4ed9-8b3c-c603b1b92bfc.pdf; https://riag.ri.gov/media/8951/download; https://openclassactions.com/lawsuits/data-breaches/assetmark-data-breach-class-action-lawsuit.php; https://www.thinkadvisor.com/2026/06/30/assetmark-reports-voice-phishing-attack/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On 15 May 2026 an unauthorized user used compromised employee login credentials to access AssetMark, Inc., a wealth management platform for financial advisors, and download files containing customer information. Reporting and a class-action complaint say the credentials were obtained by (voice) phishing. AssetMark detected the suspicious activity the same day, terminated the access, reset employee credentials and notified about 570,000 people starting in June 2026. Exposed data included names, Social Security numbers, financial account numbers and government ID numbers.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 0
+    },
+    "exfiltration": {
+      "unit": "Days",
+      "value": 0
+    },
+    "incident": {
+      "day": 15,
+      "month": 5,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "523920",
+    "region": [
+      "019021"
+    ],
+    "state": "CA",
+    "victim_id": "AssetMark, Inc."
+  }
+}

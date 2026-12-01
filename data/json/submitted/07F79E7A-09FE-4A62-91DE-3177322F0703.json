@@ -1,0 +1,157 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ExfilSquad"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 842000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer",
+        "Partner"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Law enforcement"
+      ]
+    }
+  },
+  "incident_id": "07F79E7A-09FE-4A62-91DE-3177322F0703",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24138\nVictim: Bonava AB, Swedish residential property developer listed on Nasdaq Stockholm, operating in Sweden, Germany, Finland, Estonia, Latvia and Lithuania. Issue label NAICS 23 / body 236 refined to 236117 (New Housing For-Sale Builders). ~900 employees per Bonava's 2025 year-end report boilerplate (Cision) -> 101 to 1000. Country SE (HQ); breach also reported to Estonia's Data Protection Inspectorate. Note DeXpose's headline calls Bonava 'Irish' -- wrong, not used.\nConfirmation: Bonava announced on Aug 3, 2026 (ERR News, Aug 4) that unidentified attackers infiltrated its customer relationship management and warranty case management systems; Swedish police notified the company of a potential breach 'last Monday' (= July 27, 2026), confirmed after an internal investigation with external experts; police report filed in Sweden.\nActor: ExfilSquad listed Bonava among its first victims on July 26, 2026 (Tech-Insider) and published ~842,000 records via torrent on Aug 7, 2026 (Resecurity; Breachsense lists 13.2GB). Bonava did not name an actor; the link is via the leak-site claim and matching timing. Financially motivated pure data-extortion group, no encryption -> Organized crime / Financial, country Unknown. Extortion coded, target/vector Unknown, P - Unknown asset, integrity Alter behavior, data_abuse Yes - Data ransomed. No ransom amount reported.\nTemplate: Hacking-ext-unknown followed -- variety Unknown (entry point not disclosed; Bonava said it was working to identify it; ExfilSquad's typical method is misconfigured Power Pages/Dataverse portals, but Bonava is not among the named D365 victims in CyberPress and Tech-Insider says the floated CVEs are unconfirmed). Vector Web application / asset S - Web application kept from the template (CRM and warranty case systems); cloud Unknown. Reviewer may prefer vector Unknown.\nData: victim-confirmed names, addresses, contact details, dates of birth, contact preferences and housing preferences -> Personal. Attacker-claimed: property ownership/interests, warranty and repair cases, contractor details, marketing preferences, customer service history -> Internal (attacker-sourced, not victim-confirmed). 842,000 is an attacker-claimed record count put on Personal; data_total omitted. data_victim Customer, Partner (contractor details, attacker-claimed).\nDiscovery: external Law enforcement (Swedish police notified Bonava July 27, 2026).\nTimeline: begin date not disclosed; on or before July 26, 2026 -> year 2026, dbir_year 2027.\nSources: issue-linked Resecurity and ERR News; added Tech-Insider (sv) and Breachsense. Confidence Medium: victim confirmed the breach, systems and data, but the access method is unknown.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-16T18:47:57Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "CRM and warranty case data exfiltrated"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: leak-site listing July 26, 2026 (Aug 5 deadline), data torrented Aug 7, 2026"
+      }
+    ],
+    "github": "24138",
+    "master_id": "07F79E7A-09FE-4A62-91DE-3177322F0703",
+    "modified": "2026-10-16T18:47:57Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.resecurity.com/blog/article/exfilsquad-targets-new-victims-shares-data-via-torrents; https://news.err.ee/1610102377/real-estate-developer-bonava-warns-clients-after-data-breach; https://tech-insider.org/sv/?p=2305; https://www.breachsense.com/breaches/bonava-data-breach/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Swedish residential developer Bonava announced on August 3, 2026 that unidentified attackers had infiltrated its customer relationship management and warranty case management systems, exposing customer names, addresses, contact details, dates of birth and contact/housing preferences; Swedish police had notified the company of the breach on July 27. The data-extortion group ExfilSquad had listed Bonava on its leak site on July 26, 2026 and published about 842,000 records, including property ownership, warranty/repair cases, contractor details and customer service history, via torrent on August 7, 2026. The entry point was not disclosed.",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "SE"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "236117",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Bonava"
+  }
+}
