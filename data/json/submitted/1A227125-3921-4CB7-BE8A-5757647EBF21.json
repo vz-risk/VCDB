@@ -1,0 +1,124 @@
+{
+  "action": {
+    "hacking": {
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 32000000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Sensitive Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "1A227125-3921-4CB7-BE8A-5757647EBF21",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23426\nVictim: Bumble Inc. (Austin, TX), dating app operator. NAICS refined from the issue's 51 to 519290 (all other information services); the existing 2020 Bumble record (69546dec-...) uses 561622, which looks wrong. Employee count: Bumble cut ~240 jobs (~30%) in June 2025, implying roughly 550-800 remaining -> 101 to 1000 (inferred).\nStatus: Suspected, not confirmed. An unnamed seller with a newly created profile offered data said to cover 32 million Bumble users on a data leak forum (Cybernews, June 1, 2026) at a suspiciously low price. Cybernews examined a 27-record sample, found emails that appear in earlier breaches, and was skeptical of the full claim; Bumble did not comment. Therefore security_incident Suspected, data_disclosure Potentially, no hacking result, no data_abuse.\nActor: unnamed; data offered for sale -> motive Financial (monetization signal), variety Unknown, country Unknown. Cybernews notes ShinyHunters separately claimed a Bumble attack (data from cloud services, mostly company documents) but found no link to this dataset; that claim is not coded here and may deserve its own issue/record. it-daily.net reports a later, separate 110 million-record Bumble claim; not merged.\nTemplate Hacking-ext-unknown applied as is: hacking variety Unknown, vector Web application, asset S - Web application; cloud Unknown. The data could also have been scraped; no source says. Discovery: external Actor disclosure (forum listing).\nData (seller-claimed): emails, 'auth' bcrypt hashes (Cybernews unsure if passwords or session tokens), names, birth dates, employment, education, location, habits, political and religious beliefs, linked Instagram/Spotify accounts -> Personal (amount 32,000,000 claimed), Sensitive Personal (political/religious beliefs), Credentials (hashes). data_total omitted (unverified). data_victim Customer.\nTimeline: listing date not stated; coded June 2026 (Cybernews article June 1, 2026; it-daily says the claim surfaced in June). Begin date unknown, likely earlier. dbir_year 2027.\nSources: issue-linked Cybernews article is about this claim; added it-daily.net. Confidence Low: unverified sale listing, actor and method unknown.",
+    "created": "2026-10-08T17:06:51Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Access method unknown"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "User data allegedly obtained and offered for sale on forum"
+      }
+    ],
+    "github": "23426",
+    "master_id": "1A227125-3921-4CB7-BE8A-5757647EBF21",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://cybernews.com/security/bumble-data-leak-claims-millions-exposed/; https://www.it-daily.net/?p=186676",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In June 2026 an unnamed seller with a newly created profile offered data said to cover 32 million Bumble dating-app users on a data leak forum at a low price. The listing allegedly included email addresses, bcrypt hashes, names, birth dates, employment, education, location, habits, political and religious beliefs and linked social accounts. Cybernews reviewed a 27-record sample, found email addresses seen in earlier breaches, but could not verify the full dataset and doubted the claim. Bumble did not comment, and how the data was obtained is unknown.",
+  "timeline": {
+    "incident": {
+      "month": 6,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "519290",
+    "region": [
+      "019021"
+    ],
+    "state": "TX",
+    "victim_id": "Bumble Inc."
+  }
+}

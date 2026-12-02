@@ -1,0 +1,158 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 110000,
+          "variety": "Personal"
+        },
+        {
+          "amount": 7,
+          "variety": "Bank"
+        },
+        {
+          "amount": 1,
+          "variety": "Medical"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 110000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "impact": {
+    "overall_rating": "Unknown"
+  },
+  "incident_id": "F748A127-D227-4870-92EF-87D9329E32C7",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24718\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nIssue title is the MOH article headline (and mentions Agency for Integrated Care), but the issue body describes the Alliance Medinet breach, so this record codes Alliance Medinet. The AIC incident (up to 4,064 employees' data, detected 10 Nov 2026) is a separate breach and is not coded here. Template tag Hacking-ext-unknown: external actor, hacking variety/vector Unknown; sources say only that a third party gained unauthorised access and KPMG confirmed the 'route into the database' was shut. Incident begin date not disclosed; coded Oct 2026 (PDPC notified 21 Oct 2026, SGX filing 24 Oct 2026), so dbir_year 2027. Asset S - Database (membership database); cloud Unknown; role IT. Data: ~110,000 members' Personal data; 7 Bank; 1 Medical (both 'might have been' compromised). Motive Unknown (no ransom or sale reported; company added dark-web monitoring). Discovery method not stated. Secondary victims: insurers whose customers were affected (Singlife 323, Income ~70, HSBC Life 2,614 + 1,381 group members); techcoffeehouse says Medinet serves at least six insurers, so amount 6. Industry coded 62 from NAICS tag (issue body's 6221 Hospitals does not fit a clinic network/claims administrator). Employee count: parent Alliance Healthcare Group had 395 employees (Jun 2025, stockanalysis.com), so 101 to 1000. PHIDBR2019 tag ignored.",
+    "created": "2026-11-30T18:21:03Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Unauthorized access by unknown third party; method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer personal data accessed"
+      }
+    ],
+    "github": "24718",
+    "master_id": "F748A127-D227-4870-92EF-87D9329E32C7",
+    "modified": "2026-11-30T18:21:03Z",
+    "sub_source": "vcdb",
+    "timeline": {
+      "notification": {
+        "day": 21,
+        "month": 10,
+        "year": 2026
+      }
+    }
+  },
+  "reference": "https://mustsharenews.com/healthcare-cyberattacks-moh/; https://littlebigreddot.com/alliance-medinet-data-breach-110000-members-october-2026/; https://econotimes.com/Alliance-Medinet-Secures-Breach-Access-Route-After-KPMG-Review-1764339; https://techcoffeehouse.com/2026/11/03/alliance-medinet-breach-exposes-insurer-third-party-risk/; https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Alliance Medinet Pte Ltd, a Singapore healthcare services provider and third-party medical claims administrator owned by SGX-listed Alliance Healthcare Group, reported that a third party gained unauthorised access to the system holding its membership database. The personal data of approximately 110,000 members was compromised, including names, personal identification numbers and contact information; seven members' bank account information and one member's medical diagnosis may also have been exposed. The incident was reported to the PDPC on 21 Oct 2026 and disclosed in an SGX filing on 24 Oct 2026. Insurer clients including Singlife, Income Insurance and HSBC Life had customers affected. KPMG later confirmed the access route was closed.",
+  "timeline": {
+    "compromise": {
+      "unit": "Unknown"
+    },
+    "containment": {
+      "unit": "Unknown"
+    },
+    "discovery": {
+      "unit": "Unknown"
+    },
+    "exfiltration": {
+      "unit": "Unknown"
+    },
+    "incident": {
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "SG"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "62",
+    "region": [
+      "142035"
+    ],
+    "secondary": {
+      "amount": 6,
+      "victim_id": [
+        "Singlife;524113",
+        "Income Insurance;524113",
+        "HSBC Life;524113"
+      ]
+    },
+    "victim_id": "Alliance Medinet"
+  }
+}

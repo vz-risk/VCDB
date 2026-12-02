@@ -1,0 +1,159 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "result": [
+        "Infiltrate"
+      ],
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Phishing"
+      ],
+      "vector": [
+        "Phone"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 900000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 900000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "78764E4D-7001-4203-B791-5D6F0EF2C967",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23120\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Social-ext-Phish, with Use of stolen creds: the phone phishing gave attackers the employee's account access -> Credentials added per the stolen-creds rule. Marketing tool is a SaaS platform (assumed External Cloud Asset(s), Web application).\nCount: ~900,000 records (mostly names/emails), including ~35,000 current/former customers with contact details. Actor not named and no extortion reported -> Unknown.\nDate: disclosed Mar 19, 2026; attack date not given -> 2026-03, dbir_year 2027. Access ~1 hour -> containment 1 hour. Employee count approximate.",
+    "created": "2026-11-20T18:57:12Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Vishing of employee"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Employee account used for about an hour"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "~900,000 marketing-tool records accessed"
+      }
+    ],
+    "github": "23120",
+    "master_id": "78764E4D-7001-4203-B791-5D6F0EF2C967",
+    "modified": "2026-11-20T18:57:12Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.securityweek.com/security-firm-aura-discloses-data-breach-impacting-900000-records/; https://www.aura.com/press/release/statement-on-exposure-of-customer-information; https://cybernews.com/security/aura-identity-protection-data-breach/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Online safety company Aura disclosed on March 19, 2026 that a phone phishing attack on one of its employees gave attackers access to the employee's account for about an hour. The attackers reached roughly 900,000 records, mostly names and email addresses in a marketing tool used by a company Aura acquired in 2021, including names, emails, addresses and phone numbers of about 20,000 current and 15,000 former customers. No Social Security numbers, passwords or financial information were compromised.",
+  "timeline": {
+    "containment": {
+      "unit": "Hours",
+      "value": 1
+    },
+    "incident": {
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "541511",
+    "region": [
+      "019021"
+    ],
+    "state": "MA",
+    "victim_id": "Aura"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "malware": {
+      "result": [
+        "Deploy payload"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Unknown"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer",
+        "Unknown"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "BB63CD34-EDC5-4AEB-AF97-0EBADA7B241F",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/22948\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Malware-ext-Ransomware-databreach. Abnormal signs detected 8 a.m. Jan 10, 2026 -> internal discovery (method not stated). No group named or ransom demand reported, so no Extortion action; actor Organized crime/Financial inferred from ransomware.\nKyowon confirmed an external data leak; whether customer data was included was still under investigation -> Personal + Unknown, no amount. 9.6M accounts / 5.5M people is the exposure ceiling from Korean media.\n600 of 800 servers per Korean media. Industry 611 per issue note. Employee count approximate. dbir_year 2027.",
+    "created": "2026-11-20T18:43:07Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Ransomware deployed on ~600 of 800 servers"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data leak confirmed by Kyowon"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Online services disrupted"
+      }
+    ],
+    "github": "22948",
+    "master_id": "BB63CD34-EDC5-4AEB-AF97-0EBADA7B241F",
+    "modified": "2026-11-20T18:43:07Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.chosun.com/english/industry-en/2026/01/12/2FG2NGFF6JF5VDX35XYCIE2A5U/; https://www.bleepingcomputer.com/news/security/south-korean-giant-kyowon-confirms-data-theft-in-ransomware-attack/; https://koreajoongangdaily.joins.com/news/2026-01-14/national/socialAffairs/Cyberattack-at-Kyowon-exposes-over-9-million-user-accounts-to-possible-breach-Sources/2500131",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On January 10, 2026 Kyowon Group, the South Korean education and publishing company behind learning materials such as Kumon and Red Pen, detected a ransomware intrusion in its internal systems, isolated its network and reported to KISA. Korean media reported about 600 of its 800 servers were affected and online services were disrupted. Kyowon confirmed an external data leak and was investigating whether customer data was included; up to 9.6 million accounts, about 5.5 million people including minors, may have been exposed.",
+  "timeline": {
+    "incident": {
+      "day": 10,
+      "month": 1,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "KR"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "611",
+    "region": [
+      "142030"
+    ],
+    "victim_id": "Kyowon Group"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Pretexting",
+        "Extortion"
+      ],
+      "vector": [
+        "Phone"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 310431,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Employee",
+        "Customer",
+        "Partner"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "E86CDE6E-812A-4749-9999-472C06032755",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23413\nVictim: Cushman & Wakefield plc, commercial real estate services; operational HQ Chicago, IL (plc registered in the UK). NAICS refined from the issue's 53 to 531210 (Offices of Real Estate Agents and Brokers). ~52,000 employees (teiss, Board Cybersecurity) -> 50001 to 100000.\nActor: ShinyHunters claimed the breach (May 1 per Propmodo/teiss; Claim Depot says May 3 Tor post) and set a May 6 deadline; Cushman did not engage and ShinyHunters published ~50 GB on a hacker forum by May 9; HIBP indexed 310.4k addresses May 12. Organized crime / Financial. Qilin also listed Cushman on its leak site May 4 with no data or details; not coded (unclear if real or separate) - reviewer may want to note it.\nTemplate deviations (Hacking-ext-unknown): Cushman itself confirmed a 'limited data security incident due to vishing' in which an employee was socially engineered over the phone -> action.social Pretexting, vector Phone, target End-user or employee (asset P - End-user or employee). Sources say the vishing yielded credentials/access -> hacking variety Use of stolen creds (not Unknown). ShinyHunters claims 500,000+ Salesforce records; Salesforce is attacker-claimed and not confirmed by Cushman, coded per the skill's rule on specific attacker claims: vector Web application, asset S - Web application, cloud External Cloud Asset(s).\nExtortion: pay-or-leak demand with May 6 deadline, refused, data leaked -> social Extortion (social vector Phone for the vishing; extortion delivered via leak site, not separately enumerable in one block), integrity Alter behavior, data_abuse Yes - Data ransomed. No ransom amount reported.\nData: HIBP lists names, salutations, email addresses, job titles, phone numbers and physical addresses (mostly C&W employee emails plus tens of thousands of external client/partner contacts) -> Personal (amount 310,431 per Cyberpress; HIBP 310.4k). Cushman's AG notices (CA/MA/NH, Aug 7, 2026, via Claim Depot) confirm names and SSNs for notified individuals (also Personal). ShinyHunters claims internal corporate data -> Internal. data_total omitted: notified count undisclosed and ShinyHunters claims 500k+ records. data_victim Employee, Customer, Partner.\nTimeline: Claim Depot's summary of the notice gives a breach window of April 21-29, 2026, with suspicious activity found April 29 -> incident April 21, 2026, discovery 8 days, internal discovery (variety Unknown). Issue body says 'early May'; that is the public claim/confirmation, not the begin date. Containment: Cushman said it contained the activity; no date, not coded. dbir_year 2027.\nSources: issue body and all three comment links are about this incident (the Propmodo comment adds Qilin and a dismissed class action). Claim Depot calls ShinyHunters a 'ransomware group'; no encryption reported, so no malware coded. Added teiss, Daily Security Review and HIBP. Confidence High: all 4 A's sourced, victim confirmed vishing and filed AG notices.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-08T17:06:51Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Vishing (pretexting by phone) of an employee"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Use of stolen creds to access corporate systems (claimed Salesforce)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Records exfiltrated"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Pay-or-leak extortion, May 6 deadline; data leaked"
+      }
+    ],
+    "github": "23413",
+    "master_id": "E86CDE6E-812A-4749-9999-472C06032755",
+    "modified": "2026-11-19T22:00:00Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://gbhackers.com/cushman-and-wakefield-confirms-data-breach/; https://cyberpress.org/cushman-wakefield-data-breach/; https://propmodo.com/the-cushman-wakefield-cyberattack-is-a-wake-up-call-for-commercial-real-estate/; https://www.claimdepot.com/data-breach/cushman-wakefield-2026; https://www.teiss.co.uk/news/cushman-wakefield-confirms-vishing-linked-cyberattack-amid-claims-by-shinyhunters-and-qilin-17457; https://dailysecurityreview.com/cyber-security/shinyhunters-leaks-50gb-after-vishing-breach-at-cushman-wakefield/; https://haveibeenpwned.com/breach/CushmanWakefield",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Between about April 21 and 29, 2026, attackers breached commercial real estate firm Cushman & Wakefield after socially engineering an employee by phone (vishing); the company detected suspicious activity on April 29, described the event as a limited data security incident and said operations continued normally. ShinyHunters claimed the attack around May 1, saying it stole more than 500,000 Salesforce records, set a May 6 deadline, and after Cushman did not engage published about 50 GB of data. Have I Been Pwned indexed 310,431 addresses with names, job titles, phone numbers and physical addresses of employees and external contacts. In August 2026 Cushman notified affected individuals, whose names and Social Security numbers were involved, and offered identity monitoring. The Qilin ransomware group also listed Cushman on its leak site without evidence.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 8
+    },
+    "incident": {
+      "day": 21,
+      "month": 4,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "50001 to 100000",
+    "government": [
+      "NA"
+    ],
+    "industry": "531210",
+    "region": [
+      "019021"
+    ],
+    "state": "IL",
+    "victim_id": "Cushman & Wakefield"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "result": [
+        "Infiltrate"
+      ],
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Pretexting",
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Authentication"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "S - File"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 967000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 967000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "CA18DACE-6C3B-49C8-A86A-45605048F74E",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23065\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Social-ext-Pretex used, with hacking Use of stolen creds added. Figure says an employee was tricked by social engineering; the Okta SSO campaign link and the extortion/leak come from ShinyHunters (attacker-sourced, via TechCrunch). The social vector is not stated (the wider campaign used phone calls), so vector Unknown.\nCredentials listed per the project's stolen-creds rule (the employee's SSO login); no count.\nExtortion: ShinyHunters says Figure refused to pay, then leaked 2.5 GB; Alter behavior coded although the demand failed.\nDate: Top Class Actions says the incident occurred in January 2026 -> dbir_year 2027. Count ~967,000 (TCA analysis; HIBP 'nearly 1 million').\nNAICS 522310 (mortgage/loan brokers; consumer lending fintech) refined from the issue's 52. Employee count ~500-700 (approximate, company profiles). HQ San Francisco, CA.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-20T17:50:52Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Employee socially engineered (Pretexting)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds (Okta SSO)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Files downloaded"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion; 2.5 GB leaked after refusal"
+      }
+    ],
+    "github": "23065",
+    "master_id": "CA18DACE-6C3B-49C8-A86A-45605048F74E",
+    "modified": "2026-11-20T17:50:52Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.tradingview.com/news/cointelegraph:a824380be094b:0-figure-technology-suffers-data-breach-exposing-personal-customer-details/; https://www.techradar.com/pro/security/blockchain-fintech-giant-figure-hit-by-data-breach-says-limited-number-of-files-impacted; https://incrypted.com/en/hackers-leaked-2-5-gb-customer-data-blockchain-lender-figure/; https://techcrunch.com/2026/02/13/fintech-lending-giant-figure-confirms-data-breach/; https://topclassactions.com/lawsuit-settlements/lawsuit-news/figure-technology-confirms-data-breach-affecting-nearly-1-million-users/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In January 2026 an employee of Figure Technology, a blockchain-based consumer lending firm, was socially engineered, letting an attacker log in and download a limited number of files. ShinyHunters claimed the attack as part of its campaign against Okta single sign-on customers, said Figure refused to pay a ransom, and published about 2.5 GB of data on its leak site. The files held names, home addresses, dates of birth and phone numbers for about 967,000 people. Figure confirmed the breach on February 13, 2026 and offered credit monitoring.",
+  "timeline": {
+    "incident": {
+      "month": 1,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "522310",
+    "region": [
+      "019021"
+    ],
+    "state": "CA",
+    "victim_id": "Figure Technology Solutions"
+  }
+}

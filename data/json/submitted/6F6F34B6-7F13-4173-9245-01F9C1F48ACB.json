@@ -1,0 +1,134 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 23400000,
+          "variety": "Personal"
+        },
+        {
+          "amount": 2600000,
+          "variety": "Payment"
+        },
+        {
+          "amount": 5,
+          "variety": "Credentials"
+        },
+        {
+          "amount": 58000000,
+          "variety": "Other"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "6F6F34B6-7F13-4173-9245-01F9C1F48ACB",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24084\nTemplate Hacking-ext-unknown used. Deviation: sources describe the stolen data as a 17 GB SQL database \"stolen directly from SplitVPN's infrastructure\" (attacker claim), so asset is S - Database instead of S - Web application and hacking vector is Unknown. Access method not reported -> hacking variety Unknown.\nVictim: SplitVPN (formerly NotVPN), a Russian consumer VPN service. Issue NAICS 518 kept (reviewer may prefer 517810/517919 telecom for a VPN provider). Employee count not found -> Unknown. victim_id 'SplitVPN'.\nSecurity incident Confirmed although SplitVPN has not confirmed: Mysterium's research team obtained the dump and verified the record counts, and HIBP loaded it (865,336 accounts, added Aug 1, 2026).\nTimeline: dump dated July 21, 2026 (latest connection log). Initial access date unknown; coded 2026-07-21 as the earliest-known compromise evidence (access may have begun earlier). dbir_year 2027. Discovery: data surfaced when the actor distributed it on the Altenen cybercrime forum -> external Actor disclosure.\nData: ~23.4M user records (emails, IPs, approximate location, country, subscription status), 13.6M device records (device IDs), 2.6M payment records (masked card BIN + last four, expiry, Tinkoff recurring-billing tokens; no full PAN), ~58M connection logs linking devices to VPN servers and timestamps, and 5 operator admin accounts with bcrypt hashes. Coded Personal (amount 23,400,000 user records; HIBP counts only 865,336 unique emails, so this is a record count, not a person count), Payment (2,600,000; masked card data plus billing tokens), Credentials (admin bcrypt hashes) and Other (58M connection logs). data_total omitted because records overlap (users/devices/payments/logs) and unique people number ~865K. data_victim Customer, Employee (operator admin accounts). Encryption state not stated -> Stored.\nActor unnamed. Security Affairs calls the poster the \"seller\", but no sale or price is reported (other sources say \"distributed\"), so motive is left Unknown; reviewer may change to Financial if sale is confirmed. data_abuse 'Yes - Posted on personal forum' not coded: the forum is a criminal forum, not a personal forum; omitted.\nIssue-data problems: the third \"Additional Source\" comment (cm-alliance.com July 2026 roundup) describes an unrelated MCBS/PEAR ransomware breach; dropped and not cited. The issue's 58,000,000 record count is the connection-log count, not people.\nConfidence Medium: action/vector unknown, victim unconfirmed.\nSources: securityaffairs.com (issue link), bitdefender.com and cybersecuritynews.com (issue comments).",
+    "created": "2026-10-08T17:06:14Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "17 GB SQL database exfiltrated and posted on Altenen forum"
+      }
+    ],
+    "github": "24084",
+    "master_id": "6F6F34B6-7F13-4173-9245-01F9C1F48ACB",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://securityaffairs.com/196197/security/vpn-breach-exposes-58-million-connection-logs-despite-no-logs-claims.html; https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs; https://cybersecuritynews.com/splitvpn-data-breach/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "A threat actor distributed a 17 GB SQL database stolen from SplitVPN (formerly NotVPN), a Russian VPN service, on the Altenen cybercrime forum in late July 2026. The dump held about 23.4 million user records, 13.6 million device records, 2.6 million payment records with masked card data and billing tokens, about 58 million connection logs from June 2025 to July 21, 2026 (despite 'no-logs' claims), and 5 admin accounts. Mysterium researchers verified the dump. How it was stolen is unknown.",
+  "timeline": {
+    "incident": {
+      "day": 21,
+      "month": 7,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "RU"
+    ],
+    "employee_count": "Small",
+    "government": [
+      "NA"
+    ],
+    "industry": "518",
+    "region": [
+      "150151"
+    ],
+    "victim_id": "SplitVPN"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Abuse of functionality",
+        "Exploit vuln",
+        "Other"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Ideology"
+      ],
+      "name": [
+        "Anna's Archive"
+      ],
+      "variety": [
+        "Activist"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 86000000,
+          "variety": "Copyrighted"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Victim organization",
+        "Other"
+      ],
+      "state": [
+        "Stored",
+        "Stored encrypted"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "E4F585F8-9341-44FF-9530-B9BBB4D8F851",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/22893\nSources: Metro (issue link; blocked to the fetch tool, content taken from the issue quote), Malwarebytes and Euronews (issue comments), Decrypt (new source), plus the Anna's Archive blog post 'Backing up Spotify' (Dec 20, 2025; not cited as a reference because it is the actor's own post). All are about this incident. Not a duplicate of validated DEA53A7C-A1E5-4333-99D1-C0271E79F1C0 (a 2014 Spotify incident).\nTemplate Hacking-ext-unknown. Deviations: actor named Anna's Archive, variety Activist, motive Ideology (stated preservation goal; no sale or extortion). Hacking variety Abuse of functionality (scraping through Spotify user accounts and API endpoints, per Spotify's 'nefarious user accounts' statement and the group's data notes) with its required parent Exploit vuln (per the VERIS hierarchy enforced by the lint), plus Other (DRM circumvention, which Spotify confirmed; there is no DRM-bypass enum). Vector Web application (Spotify API/streaming service); asset S - Web application.\nData: Copyrighted (audio files), amount 86,000,000 files (group's claim, not confirmed by Spotify). Track metadata and public playlists are public information and not coded. data_victim Victim organization and Other (artists/rights holders). data_disclosure Yes: Spotify confirmed audio files were accessed by circumventing DRM. Encryption state: audio was DRM-protected (encrypted) but decrypted by the actor -> Stored encrypted + Stored (reviewer may prefer plain Stored).\ndata_abuse Yes: the group has distributed metadata and is releasing audio via public torrents (not a forum, so the forum value is not used).\nDiscovery: Actor disclosure (public blog announcement); Spotify had already disabled some accounts but when it noticed is not stated.\nTimeline: scraping date unknown ('a while ago'); metadata cutoff July 2025. Incident coded year 2025 only. dbir_year 2027 derived from the more precise public-disclosure date (Dec 20-22, 2025) per the skill's later-anchor rule; reviewer may prefer 2026 since scraping likely began before Nov 2025.\nVictim: Spotify Technology S.A. (Stockholm, Sweden; HQ country coded SE, Northern Europe 150154). NAICS 516210 from issue. About 7,300 employees -> 1001 to 10000.\nConfidence High: actor, method, asset and attribute are sourced and Spotify confirmed the core facts.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes"
+      }
+    },
+    "created": "2026-10-08T17:06:11Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "User accounts abused to scrape audio and metadata, DRM circumvented"
+      }
+    ],
+    "github": "22893",
+    "master_id": "E4F585F8-9341-44FF-9530-B9BBB4D8F851",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://metro.co.uk/2025/12/23/spotify-confirms-data-breach-pirate-activist-group-scrapes-releases-86m-songs-25732030/; https://www.malwarebytes.com/blog/news/2025/12/hacktivists-claim-near-total-spotify-music-scrape; https://www.euronews.com/next/2025/12/22/spotify-investigates-data-breach-after-pirate-group-claims-it-scraped-its-music-library; https://decrypt.co/353282/shadow-archive-says-it-copied-virtually-all-of-spotifys-music",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "The shadow library Anna's Archive announced on December 20, 2025 that it had scraped Spotify at scale, collecting metadata for about 256 million tracks and about 86 million audio files (just under 300 TB, about 99.6% of listens), and began releasing them via torrents. Spotify confirmed that a third party used illicit tactics to circumvent its DRM to access some of the platform's audio files. Spotify said it identified and disabled the user accounts that did the scraping and added new safeguards. Spotify said no non-public user information was compromised; the only user data involved was public playlists. The group framed the project as music preservation.",
+  "timeline": {
+    "incident": {
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "SE"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "516210",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Spotify"
+  }
+}

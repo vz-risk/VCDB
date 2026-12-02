@@ -1,0 +1,172 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "result": [
+        "Infiltrate"
+      ],
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Phishing",
+        "Extortion"
+      ],
+      "vector": [
+        "Phone"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 5100000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 5100000,
+      "data_victim": [
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "7B018D8F-30D8-4679-B9E0-3A1154A7A449",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23015\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-extortion, with Social Phishing (Phone) + Use of stolen creds: ShinyHunters told BleepingComputer it entered via a Microsoft Entra SSO code from its vishing campaign (attacker claim). Credentials added per the stolen-creds rule.\nCount: 5.1M unique emails (HIBP) / ~5.12M accounts; the 14M figure is the attackers' record count. ~26,000 panerabread.com addresses suggest employees -> data_victim Employee too.\nPanera confirmed the breach. Date: late Jan 2026 claim -> 2026-01, dbir_year 2027. Discovery coded Actor disclosure (extortion). Employee count Large.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-20T18:51:54Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Vishing for Microsoft Entra SSO code"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen SSO creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer account data stolen"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion; 760 MB archive leaked after non-payment"
+      }
+    ],
+    "github": "23015",
+    "master_id": "7B018D8F-30D8-4679-B9E0-3A1154A7A449",
+    "modified": "2026-11-20T18:51:54Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://mashable.com/article/panera-bread-breach-shinyhunters-voice-phishing-14-million-customers; https://www.bleepingcomputer.com/news/security/panera-bread-data-breach-impacts-51-million-accounts-not-14-million-customers/; https://securitybrief.asia/story/panera-breach-exposes-14m-in-wave-of-saas-extortion-attacks; https://securityboulevard.com/2026/03/paneras-5-1-million-user-breach-when-no-hack-becomes-a-ransomware-business-model/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In late January 2026 ShinyHunters claimed it had breached Panera Bread, saying it got in through a Microsoft Entra single sign-on code obtained in its voice-phishing campaign against SSO accounts. After Panera did not pay, the group published a 760 MB archive; Have I Been Pwned counted 5.1 million unique email addresses, with names, phone numbers and physical addresses. Panera confirmed the breach, describing the data as contact information, and notified law enforcement.",
+  "timeline": {
+    "incident": {
+      "month": 1,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Large",
+    "government": [
+      "NA"
+    ],
+    "industry": "722513",
+    "region": [
+      "019021"
+    ],
+    "state": "MO",
+    "victim_id": "Panera Bread"
+  }
+}

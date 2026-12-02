@@ -1,0 +1,134 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 3117874,
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 3117874,
+      "data_victim": [
+        "Patient"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "80ED8727-3A48-45D2-95DF-2D275CEF32EE",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23135\nTemplate Hacking-ext-unknown used as scaffold with deviations: sources say the actor accessed 'a limited number of systems' within QualDerm's network, not a web application, so asset is S - Unknown and hacking vector Unknown (no web app named). Hacking variety Unknown; no ransomware or group claim found in SecurityWeek, Cybernews, Security Affairs or the CA AG listing.\nActor external (unauthorized actor), variety/motive Unknown: no claim, ransom or sale reported, so no Financial motive inferred.\nTimeline: access December 23-24, 2025 (company notice via Cybernews/Security Affairs; CA AG lists breach date Dec 23, 2025); detected Dec 24 -> discovery 1 day, internal (company 'detected unauthorized activity'), variety Unknown. Reported to HHS Feb 22, 2026. Incident in December 2025 -> dbir_year 2027.\nData: names, addresses, DOB, email, govt ID (Personal); MRN, doctor names, diagnosis/treatment, health insurance (Medical). 3,117,874 individuals per HHS OCR portal, used as Medical amount and data_total. state Stored (encryption not stated). The pipeline comment summarizing the CA AG listing says SSNs and driver's license numbers were not compromised; this conflicts with SecurityWeek/Cybernews (government-issued ID such as driver's license in some cases) and the CA AG page itself lists no data elements, so the pipeline claim was not relied on. The QualDerm notice PDF returned 404/blocked at coding time; its content was taken from SecurityWeek and Cybernews quotes.\nVictim: QualDerm Partners, LLC, Brentwood TN (SecurityWeek, Datanyze). NAICS 621111 from issue body; QualDerm is a management services organization for affiliated dermatology practices, so a reviewer may prefer 561110 (office administrative services) - kept 621111 per issue. Affiliated practices are not individually named, so no victim.secondary. employee_count 101 to 1000 from Datanyze (357 employees); the 158-practice footprint suggests the affiliated network is larger, so this bucket may be low.\nconfidence Medium: action variety, vector and actor unknown.",
+    "created": "2026-10-08T17:05:38Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Information removed from a limited number of systems"
+      }
+    ],
+    "github": "23135",
+    "master_id": "80ED8727-3A48-45D2-95DF-2D275CEF32EE",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.securityweek.com/3-1-million-impacted-by-qualderm-data-breach/; https://www.qualderm.com/getmedia/fb6151b7-897f-4ea7-8e6d-77b10603f25f/Qualderm-Notice-of-Data-Privacy-Event.pdf; https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf; https://cybernews.com/security/qualderm-data-breach-3-1-million-17-states/; https://oag.ca.gov/ecrime/databreach/reports/sb24-619170; https://securityaffairs.com/189917/data-breach/qualderm-partners-december-2025-data-breach-impacts-over-3-million-people.html",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "QualDerm Partners, a Brentwood, Tennessee healthcare management services provider supporting about 158 dermatology and skin-care practices in 17 states, detected unauthorized activity on its network on December 24, 2025. An unauthorized actor accessed a limited number of systems between December 23 and 24, 2025 and removed information including names, addresses, dates of birth, email addresses, medical record numbers, doctor names, diagnosis and treatment information, health insurance information, dates of death and, in some cases, government-issued ID numbers. QualDerm reported 3,117,874 affected individuals to HHS OCR. The attack method and attacker were not disclosed.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 1
+    },
+    "incident": {
+      "day": 23,
+      "month": 12,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "621111",
+    "region": [
+      "019021"
+    ],
+    "state": "TN",
+    "victim_id": "QualDerm Partners, LLC"
+  }
+}
