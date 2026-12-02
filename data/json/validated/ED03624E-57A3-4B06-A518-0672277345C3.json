@@ -1,0 +1,152 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "M3rx"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Unknown"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "ED03624E-57A3-4B06-A518-0672277345C3",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23911\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-extortion used. Leak-site listing only, not confirmed by AusProof -> security_incident Suspected, data_disclosure Potentially, confidence Low. The 460 GB / 373,495 files and the file list are attacker-sourced. No encryption reported, so no malware block despite the group being called a ransomware gang.\nDate: listing reported July 28, 2026; actual intrusion date unknown -> 2026-07, dbir_year 2027. Data type not described beyond corporate files -> Internal; 373,495 is a file count, so no amount.\nNAICS 3357 kept from the issue (cable couplers could be refined to 335931). Employee count not found. No second source found in a web search.",
+    "created": "2026-11-20T17:50:52Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "460 GB claimed stolen"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion via M3rx leak-site listing"
+      }
+    ],
+    "github": "23911",
+    "master_id": "ED03624E-57A3-4B06-A518-0672277345C3",
+    "modified": "2026-11-20T17:50:52Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.cyberdaily.au/security/13968-exclusive-ausproof-allegedly-breached-by-m3rx-ransomware",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "The M3rx ransomware gang listed AusProof, a Gladstone, Queensland maker of low- and high-voltage cable couplers for mining and tunnelling, on its dark web leak site in late July 2026, claiming to have stolen 460 GB of data (373,495 files) and sharing a file list. No ransom amount or leak date was posted; M3rx ransom notes demand bitcoin after negotiation. AusProof had not confirmed the attack when it was reported on July 28, 2026.",
+  "timeline": {
+    "incident": {
+      "month": 7,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "AU"
+    ],
+    "employee_count": "Small",
+    "government": [
+      "NA"
+    ],
+    "industry": "3357",
+    "region": [
+      "009053"
+    ],
+    "state": "QLD",
+    "victim_id": "AusProof"
+  }
+}

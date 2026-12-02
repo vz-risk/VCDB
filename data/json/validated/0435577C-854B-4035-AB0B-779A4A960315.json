@@ -1,0 +1,128 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 1150000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 1150000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "0435577C-854B-4035-AB0B-779A4A960315",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24231\nAlso covers https://github.com/vz-risk/VCDB/issues/24294 (same CSDD incident; coded once, both issues' sources cited).\nTemplate Hacking-ext-unknown used as scaffold. Deviation: the Transport Ministry commission (lvportals.lv, 18 Sep 2026) found that a vulnerability in the CSDD-maintained web application med.csdd.lv (the \"Medical\" platform ~200 doctors use to submit driver medical certificates) gave initial access, so hacking variety is Exploit vuln (specific vulnerability not named) rather than Unknown; vector Web application. Data came from the Transport Vehicle and Driver State Register, so S - Database added alongside S - Web application. Contributing weaknesses named: incomplete security testing, insufficient network protection, no MFA, no request-volume controls/anomaly detection (not coded as separate actions per the 'no Error for missing controls' rule).\nVictim: VAS Celu satiksmes drosibas direkcija (CSDD), Latvia's state vehicle registration and road traffic safety agency (state-owned company under the Ministry of Transport). Issue NAICS is 92; coded 926120 (Regulation and Administration of Transportation Programs, which includes motor vehicle registration/licensing). government coded Federal (national government). Employee count not published; inferred 101 to 1000 from ~EUR 9.6M personnel costs in a 9-month 2022 interim report.\nTimeline: LSM (24 Aug) says intruders breached the system overnight Aug 7-8, 2026; the 18 Aug LSM article says the weekend of Aug 8-9. Coded incident 2026-08 (month only) because sources differ by a day. CSDD staff reported trouble connecting on Mon Aug 10 and CSDD reported to CERT.LV that evening; discovery coded ~2 days. How the breach was detected is not clearly stated, so discovery_method unknown. CSDD missed the 72-hour notification deadline to the Data State Inspectorate. Public disclosure Aug 13; scope announced Aug 18. dbir_year 2027.\nData: personal ID numbers / company registration numbers, names / company names, payment amounts and dates, vehicle registration numbers, and service addresses from payment receipts going back to 2008. Phone numbers and emails not compromised. The commission gives ~1.15M natural persons (earlier reports said 1.2M) plus up to 200,000 legal entities; Personal amount coded 1,150,000. data_total omitted because companies are a separate population and the combined total is approximate. Payment amounts/dates are transaction records, not card or bank data, so coded Personal only (no Payment/Bank). Encryption state not stated -> Stored.\nActor: unidentified. The PM said a foreign origin could not be ruled out, and CERT.LV believes the same actor tried other state systems; no country confirmed -> Unknown. No ransom, sale or leak reported (police monitoring the black market) -> motive Unknown, data_abuse omitted. Officials warned of fraud/social-engineering risk only.\nHosting: Tet (SIA TET) is CSDD's IT infrastructure provider; Tet's review found the entry was through a CSDD-managed app. Cloud vs on-prem not stated -> cloud Unknown. Services were not interrupted, so no availability attribute.\nConfidence Medium: actor unknown.\nSources: eng.lsm.lv 18 Aug (24231 link), dailysabah.com (24294 link), eng.lsm.lv 24 Aug, eng.lsm.lv 14 Aug, lvportals.lv commission findings, Check Point threat intelligence report 24 Aug 2026.",
+    "created": "2026-10-08T17:06:14Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Exploit vuln in med.csdd.lv web application for initial access"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Bulk extraction of register payment records"
+      }
+    ],
+    "github": "24231",
+    "master_id": "0435577C-854B-4035-AB0B-779A4A960315",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://eng.lsm.lv/article/society/crime/18.08.2026-data-of-12-million-people-breached-in-recent-csdd-cyberattack.a659333/; https://www.dailysabah.com/business/tech/data-of-12m-people-200000-firms-stolen-in-latvia-cyber-attack; https://eng.lsm.lv/article/economy/transport/24.08.2026-latvian-csdd-was-late-to-report-cyber-attack.a660031/; https://eng.lsm.lv/article/society/crime/14.08.2026-csdd-data-hack-public-still-told-few-details.a658805/; https://lvportals.lv/dienaskartiba/394676-pabeigts-csdd-kiberincidenta-izvertejums-apkopoti-ieteikumi-nepieciesamajiem-uzlabojumiem-2026; https://research.checkpoint.com/24th-august-threat-intelligence-report/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Attackers exploited a vulnerability in med.csdd.lv, a web application run by Latvia's Road Traffic Safety Directorate (CSDD), around August 7-9, 2026. They extracted payment-receipt records from the vehicle and driver register going back to 2008, covering about 1.15-1.2 million people and up to 200,000 companies: personal ID numbers, names, payment amounts and dates, vehicle plates and addresses. The attacker has not been identified.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 2
+    },
+    "incident": {
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "LV"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "Federal"
+    ],
+    "industry": "926120",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Latvia Road Traffic Safety Directorate (CSDD)"
+  }
+}

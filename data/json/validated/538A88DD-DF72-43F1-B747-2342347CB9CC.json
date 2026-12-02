@@ -1,0 +1,182 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "result": [
+        "Infiltrate"
+      ],
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Pretexting",
+        "Extortion"
+      ],
+      "vector": [
+        "Phone"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "S - Authentication"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 12500000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 12500000,
+      "data_victim": [
+        "Customer",
+        "Partner"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "538A88DD-DF72-43F1-B747-2342347CB9CC",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23081\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate Social-ext-Pretex used, with hacking Use of stolen creds and Extortion added. The vishing method and Feb 13, 2026 breach date come from ShinyHunters and later reporting (attacker-sourced); CarGurus confirmed an incident in May 2026 but gave few details.\nCredentials listed per the project's stolen-creds rule (employee SSO codes); no count.\nCount: ShinyHunters first claimed 1.7M corporate records; the published archive was ~12.4M records and HIBP lists 12.5M accounts (about 70% previously breached). 12.5M (HIBP) used for amount and data_total. Bloomberg Law's 'February 2024' is taken as a typo for 2026.\nDealer account data -> Internal, data_victim Partner. Employee count ~1,300 (approximate). HQ Boston, MA. dbir_year 2027.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-20T17:50:52Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Vishing call posing as IT (Pretexting)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds (SSO codes)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer and dealer data stolen"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion via leak site; 6.1 GB published"
+      }
+    ],
+    "github": "23081",
+    "master_id": "538A88DD-DF72-43F1-B747-2342347CB9CC",
+    "modified": "2026-11-20T17:50:52Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.techradar.com/pro/security/major-cargurus-data-breach-reportedly-sees-1-7-million-corporate-records-stolen; https://www.theregister.com/2026/02/18/shinyhunters_cargurus_breach/; https://news.bloomberglaw.com/ip-law/cargurus-consumers-drop-lawsuit-over-shinyhunters-data-breach; https://www.ibtimes.sg/cargurus-data-breach-exposes-12-5-million-accounts-heres-what-hackers-got-93076; https://digitalriskinc.com/cargurus-data-breach-2026-dealers/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "ShinyHunters breached online car marketplace CarGurus around February 13, 2026 using voice phishing: attackers called employees posing as IT support and obtained single sign-on codes that bypassed multi-factor authentication. The group posted CarGurus on its leak site on February 18 with a February 20 deadline, then published a 6.1 GB archive. Have I Been Pwned lists about 12.5 million accounts with names, email and physical addresses, phone numbers, IP addresses, account IDs, dealer account and subscription details, and auto-finance pre-qualification data. CarGurus said in May 2026 the incident was limited and contained and that dealer feeds, APIs and core systems were not compromised.",
+  "timeline": {
+    "incident": {
+      "day": 13,
+      "month": 2,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "441110",
+    "region": [
+      "019021"
+    ],
+    "state": "MA",
+    "victim_id": "CarGurus"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "action": {
+    "hacking": {
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "name": [
+        "2019"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 360000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Payment"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 360000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "869EA989-D3A2-4743-9440-DEE24E8F525C",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23427\nVictim: Hampr (Sydney, NSW), a workplace catering and food/events management platform. NAICS refined from the issue's 72 to 722320 (Caterers); Hampr describes itself as a software/internet company connecting offices with caterers, so a reviewer may prefer an information/software code. Employee count: 37 in SmartCompany Smart50 2024 -> 11 to 100 (2024 figure).\nStatus: Suspected, not confirmed. A forum actor using the handle '2019' posted ~360,000 records for free on a hacking forum on May 31, 2026 (Cyber Daily, Hendry Adrian/DarkWebInformer). Hampr said it is investigating the authenticity, source and scope of the data and has told customers and government cyber authorities about the allegation; it has not confirmed a breach. Therefore security_incident Suspected and data_disclosure Potentially; no hacking result coded and no data_abuse.\nActor: '2019', active on the forum since Feb 2026 with ~20 leak posts (Australia most targeted; also linked to the alleged MIFF breach). Data posted free, so no monetization signal -> variety Unknown, motive Unknown, country Unknown.\nTemplate Hacking-ext-unknown applied as is: hacking variety Unknown, vector Web application, asset S - Web application (no source says how the data was obtained); cloud Unknown. Discovery: external Actor disclosure (forum post).\nData (attacker-claimed): customer IDs, names, mobile numbers, account details, dietary information, payment details, billing information and workspace details -> Personal (amount 360,000 claimed), Payment, Internal (workspace details). data_total omitted (unverified claim). data_victim Customer.\nTimeline: intrusion date unknown; coded the forum posting date May 31, 2026 (begin may be earlier). dbir_year 2027.\nSources: issue-linked Cyber Daily article is about this victim; added hendryadrian.com (DarkWebInformer repost) and SmartCompany for headcount. Confidence Low: unconfirmed claim, method unknown.",
+    "created": "2026-10-08T17:06:51Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Access method unknown"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer database allegedly copied and posted to hacking forum (May 31)"
+      }
+    ],
+    "github": "23427",
+    "master_id": "869EA989-D3A2-4743-9440-DEE24E8F525C",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.cyberdaily.au/security/13679-exclusive-aussie-workplace-catering-firm-hampr-suffers-alleged-360k-record-data-breach; https://www.hendryadrian.com/?p=103123; https://www.smartcompany.com.au/smart50-awards-2024/8-hampr/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On May 31, 2026 a threat actor using the handle '2019' posted, free of charge, about 360,000 records allegedly taken from Hampr, a Sydney-based workplace catering platform, on a hacking forum. The data allegedly includes customer IDs, names, mobile numbers, account details, dietary information, payment and billing details and workspace details. Hampr said it was investigating the authenticity, source and scope of the data and had notified customers and government cyber security authorities of the allegation; it had not confirmed a breach. How the data was obtained is unknown.",
+  "timeline": {
+    "incident": {
+      "day": 31,
+      "month": 5,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "AU"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "722320",
+    "region": [
+      "009053"
+    ],
+    "state": "NSW",
+    "victim_id": "Hampr"
+  }
+}

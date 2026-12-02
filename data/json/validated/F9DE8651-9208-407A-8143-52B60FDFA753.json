@@ -1,0 +1,159 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 218395,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 218395,
+      "data_victim": [
+        "Customer",
+        "Partner"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "F9DE8651-9208-407A-8143-52B60FDFA753",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24133\nTemplate Malware-ext-Ransomware-databreach used as scaffold, with a deviation: no source reports encryption, malware or any outage. ShinyHunters ran a 'pay or leak' data-theft extortion against Alcon (leak-site listing Aug 1-2, 2026; 'final warning to reach out by 4 August 2026 before we leak'), then published the data. The issue's source and DeXpose call ShinyHunters a 'ransomware group' (DeXpose also tags 'Chaos ransomware' without explanation), but nothing describes ransomware being deployed. Coded as hacking (data theft) + social Extortion with no malware block and no availability attribute. Re-add the ransomware/malware coding if a source confirms encryption.\nVictim: Alcon Inc., Swiss eye-care company (HQ Geneva; contact lenses, surgical and ophthalmic equipment). Issue label is NAICS 31-33 and the issue body says 3261 (plastics products), which does not fit. Coded 339115 (Ophthalmic Goods Manufacturing). Employee count 25,599 (2024, macrotrends) -> 25001 to 50000. Country CH.\nTimeline: the breach date is not disclosed. ShinyHunters listed Alcon on its leak site Aug 1, 2026 (SOCRadar/DeXpose saw it Aug 2). The deadline passed Aug 4, the data was published, and HIBP added it Aug 9 with breach date 'August 2026'. The theft must have happened before the Aug 1 listing, so timeline.incident is coded year 2026 only. dbir_year 2027.\nData: ShinyHunters claimed more than 25 million Salesforce records with 'some PII'. HIBP loaded the published data: 218,395 unique email addresses plus names, phone numbers and physical addresses, mostly corporate B2B contacts (optometrists, distributors, surgical staff, procurement contacts per Gblock). Gblock reports no passwords, payment cards, prescriptions or patient records. Personal amount coded 218,395, the verified unique-email count. data_total omitted because the 25M figure counts Salesforce rows, not people, and is unverified. data_victim Customer and Partner (B2B customer and distributor contacts). Encryption state not stated -> Stored.\nAction/asset: the leak-site claim says the data came from Alcon's Salesforce environment. That detail is attacker-sourced and not confirmed by Alcon. Coded S - Web application, vector Web application, cloud External Cloud Asset(s). How access was gained is not stated, so hacking variety is Unknown. Comparable 2025 ShinyHunters Salesforce cases in the corpus are coded Use of stolen creds, but there is no Alcon-specific source for that. SOCRadar found 12 stealer-log credentials for alcon.com hosts (Jul 16 - Aug 2, 2026), including a Microsoft 365 pair, but says it cannot link them to the incident, so they are not coded. Extortion target/vector unknown -> Unknown; P - Unknown added per the social-action convention.\nActor: ShinyHunters, data-extortion crew -> Organized crime, motive Financial (extortion demand). Country Unknown. Discovery: Actor disclosure (leak-site listing). data_abuse 'Yes - Data ransomed' because the data was published after the extortion deadline.\nConfirmation: Alcon has not publicly confirmed the intrusion. Board Cybersecurity's tracker labels it a confirmed breach without naming a source, and SOCRadar lists it as 'Alleged'. security_incident is Confirmed because the data was published and indexed by HIBP. Confidence Medium: attacker-sourced, no victim statement, access method unknown.\nSources: narutoblog.odoo.com (issue link; robots.txt blocked fetching, so its content came from the issue quote), DeXpose, Gblock, Have I Been Pwned, SOCRadar.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-16T18:49:32Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Access to Alcon Salesforce environment (method undisclosed)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Salesforce records exported"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Pay-or-leak extortion via leak site"
+      }
+    ],
+    "github": "24133",
+    "master_id": "F9DE8651-9208-407A-8143-52B60FDFA753",
+    "modified": "2026-10-16T18:49:32Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://narutoblog.odoo.com/blog/tech-cyber-news-2/shinyhunters-ransomware-group-unleashes-august-2026-data-breach-wave-millions-of-records-stolen-across-healthcare-it-and-pharma-111; https://www.dexpose.io/shinyhunters-breach-alcon-inc/; https://www.gblock.app/articles/alcon-shinyhunters-218k-emails-breach-2026; https://haveibeenpwned.com/Breach/Alcon; https://socradar.io/blog/data-breach/alcon-inc-shinyhunters-extortion-2026/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "ShinyHunters listed Swiss eye-care company Alcon on its leak site on August 1, 2026. It claimed to have stolen more than 25 million records from Alcon's Salesforce environment and demanded contact by August 4. Alcon did not pay, and the group published the data. Have I Been Pwned indexed 218,395 unique email addresses with names, phone numbers and business addresses, mostly B2B contacts such as eye-care practitioners and distributors. Alcon has not publicly described the intrusion.",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "CH"
+    ],
+    "employee_count": "25001 to 50000",
+    "government": [
+      "NA"
+    ],
+    "industry": "339115",
+    "region": [
+      "150155"
+    ],
+    "victim_id": "Alcon Inc."
+  }
+}

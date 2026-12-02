@@ -1,0 +1,148 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Mail"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 167387,
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Bank"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 167387,
+      "data_victim": [
+        "Patient"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "impact": {
+    "iso_currency_code": "USD",
+    "loss": [
+      {
+        "amount": 2500000,
+        "variety": "Legal and regulatory"
+      }
+    ],
+    "notes": "$2.5M class action settlement fund, Newhart v. General Physician, P.C. (NY Supreme Court, Erie County); no admission of liability.",
+    "overall_amount": 2500000,
+    "overall_rating": "Unknown"
+  },
+  "incident_id": "AB763445-8176-40D2-A868-FFE17B49B682",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23105\nTemplate Hacking-ext-unknown deviations: the compromised asset is the email system/account (HIPAA Journal: 'email tenant'; Becker's: 'company email account'), so asset S - Mail and hacking vector Unknown instead of Web application. No source says how access was gained (phishing not mentioned), so variety Unknown and no social action. cloud Unknown ('email tenant' suggests a hosted service such as Microsoft 365, but no source names it).\ndata_disclosure Yes: confirmed unauthorized access to the email system holding patient data for ~2 months; the investigation could not determine what was viewed. result Infiltrate only (no exfiltration confirmed; 'potentially stolen' per HIPAA Journal).\nData: names, addresses, SSN, DOB (Personal); financial account information (Bank); medical history, treatment, diagnosis, physician names, MRN, health insurance (Medical). Medical amount 167,387 = updated HHS OCR count (initial placeholder 501). The settlement class is ~490,210 individuals, which conflicts with the OCR count, so data_total was omitted; a reviewer may decide which figure to use.\nTimeline: access April 6 - June 12, 2024; suspicious activity identified June 12 -> discovery ~2 months, internal (variety Unknown; sources do not say who detected it). Confirmed ~Aug 6, 2024; HHS notice filed Oct 4, 2024. dbir_year 2025.\nImpact: $2.5M settlement fund coded as Legal and regulatory loss (issue has Impact label). HIPAA Journal gives the final fairness hearing as June 4, 2025, which predates the article (March 2026) and the 2026 claim deadlines - likely a typo for 2026.\nVictim: General Physician, P.C., Buffalo NY; NAICS 621111 from issue. employee_count 101 to 1000 from Revelio Labs (~881 employees, March 2026).\nconfidence Medium: action variety, vector and actor unknown.",
+    "created": "2026-10-08T17:05:38Z",
+    "dbir_year": 2025,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Email system access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Unauthorized access to email system holding patient data"
+      }
+    ],
+    "github": "23105",
+    "master_id": "AB763445-8176-40D2-A868-FFE17B49B682",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.hipaajournal.com/general-physician-data-breach-settlement/; https://www.hipaajournal.com/patient-data-compromised-email-breaches-indiana-new-york-wisconsin/; https://beckersasc.com/asc-news/new-york-physicians-office-experiences-data-breach.html",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "General Physician, P.C. (GPPC), a Buffalo, New York medical group, identified suspicious activity in its email environment on June 12, 2024. A forensic investigation confirmed on about August 6, 2024 that an unauthorized third party had access to its email system from April 6 to June 12, 2024, with the ability to access patient names, addresses, Social Security numbers, financial account information, dates of birth, medical history, treatment and diagnosis information, physician names, medical record numbers and health insurance information. GPPC first reported a placeholder of 501 individuals to HHS OCR, later updated to 167,387. Consolidated class actions (Newhart v. General Physician, P.C.) were settled for $2.5 million with a settlement class of about 490,210 individuals.",
+  "timeline": {
+    "discovery": {
+      "unit": "Months",
+      "value": 2
+    },
+    "incident": {
+      "day": 6,
+      "month": 4,
+      "year": 2024
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "621111",
+    "region": [
+      "019021"
+    ],
+    "state": "NY",
+    "victim_id": "General Physician, P.C."
+  }
+}

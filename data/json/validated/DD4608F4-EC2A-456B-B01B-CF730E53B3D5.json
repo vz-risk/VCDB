@@ -1,0 +1,164 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 12933413,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 12933413,
+      "data_victim": [
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "DD4608F4-EC2A-456B-B01B-CF730E53B3D5",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24277\nTemplates: Hacking-ext-unknown (issue tag) plus extortion facts from sources. Deviations: ShinyHunters demanded $3.3M and leaked the data when Carhartt refused, so action.social Extortion added (target/vector Unknown, P - Unknown asset, integrity Alter behavior). The demand was refused (Carhartt's negotiator declined to proceed), but Alter behavior is still coded per the skill rule. Troy Hunt traced the leaked tables to a Databricks dump (file paths 'databricks_dump', folder dated 20260801_033207), so asset is S - Database on External Cloud Asset(s) instead of S - Web application, and hacking vector is Unknown. ShinyHunters' usual vishing/SaaS TTPs are background only, not reported for Carhartt, so not coded. The Databricks link comes from Hunt's analysis of the dump and is not confirmed by Carhartt or Databricks; no Databricks platform breach is reported, so Carhartt is coded as the victim (no provider rule).\nActor: ShinyHunters, a data-theft extortion crew -> Organized crime, Financial. Country Unknown.\nSecurity incident Confirmed: Carhartt has NOT publicly confirmed, but HIBP verified 12.9M real customer accounts in the leaked data and a class action (Sebastian v. Carhartt, E.D. Mich. 2:26-cv-13464) has been filed.\nTimeline: the intrusion start is not disclosed. The dump folder timestamp suggests an export around Aug 1, 2026; ShinyHunters posted the claim Aug 13, 2026. Coded incident 2026-08 (month only; access may have begun earlier). dbir_year 2027. Discovery coded external Actor disclosure (extortion contact / leak-site post).\nData: HIBP lists names, email addresses, phone numbers and physical addresses for 12,933,413 accounts after removing synthetic TPC-DS benchmark records, test and duplicate accounts (ShinyHunters claimed ~25M; that claim is inflated). Hunt's sample also showed date of birth and birth country fields, but he says the birth-year range is synthetic. BleepingComputer reports Hunt found 15,000+ @carhartt.com employee records; ShinyHunters also claimed employee PII, loyalty metadata and internal corporate data (attacker claim, unverified) -> data_victim Customer + Employee, Internal added for the claimed corporate data. data_total omitted: whether the 12.9M figure includes the employee records is unclear. Encryption state not stated -> Stored (the lawsuit alleges lack of encryption; that is an allegation only).\ndata_abuse Yes - Data ransomed (extortion plus leak-site publication). McAfee piece discusses scam risk only; no confirmed downstream fraud.\nNAICS: issue says 4481 (clothing stores). Carhartt is mainly a workwear manufacturer/wholesaler with ~60 US stores and e-commerce; the leaked data is retail customer accounts. Kept 4481 per the issue; reviewer may prefer a 315xxx apparel manufacturing code. Employee count ~3,000 per TechRadar -> 1001 to 10000.\nIssue-data problems: the WWD/Sourcing Journal comment summary says \"August 13, 2024\"; the claim date is 2026 (paywalled article, cited because it is about Carhartt). The McAfee summary overstates (\"stolen data was used in scams\"); the article only warns of possible scams.\nConfidence Medium: actor, extortion, asset and data are well sourced, but the initial access method (hacking variety/vector) is unknown and Carhartt has not confirmed.\nSources: startupfortune.com (issue link), techradar.com, wwd.com, mcafee.com, topclassactions.com (issue comments), bleepingcomputer.com, troyhunt.com.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-08T17:06:14Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Access to Databricks analytics environment, method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer and employee data exfiltrated"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion for $3.3M ransom; data leaked after refusal"
+      }
+    ],
+    "github": "24277",
+    "master_id": "DD4608F4-EC2A-456B-B01B-CF730E53B3D5",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://startupfortune.com/shinyhunters-leaked-13-million-carhartt-accounts-after-insulting-its-negotiator/; https://www.techradar.com/pro/security/carhartt-data-breach-exposed-information-from-12-9-million-user-accounts; https://wwd.com/sourcing-journal/industry-news/carhartt-data-breach-dicks-sporting-goods-investigation-1239174052/; https://www.mcafee.com/blogs/security-news/this-week-in-scams-carhartt-data-breach-personal-information/; https://topclassactions.com/lawsuit-settlements/lawsuit-news/carhartt-hit-with-class-action-after-shinyhunters-hack/; https://www.bleepingcomputer.com/news/security/carhartt-data-breach-exposes-information-of-129-million-accounts/; https://troyhunt.com/a-cautionary-tale-about-data-breach-claims-verification-and-carhartt",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "The ShinyHunters extortion group stole more than 50 GB of data from Carhartt, apparently from a Databricks analytics environment. It demanded a $3.3 million ransom, and when Carhartt refused to negotiate, it published the data on its leak site on August 13, 2026. Have I Been Pwned verified 12,933,413 real customer accounts (names, emails, phone numbers, addresses) after removing synthetic records. Over 15,000 employee records were also in the dump. Carhartt has not publicly confirmed the breach.",
+  "timeline": {
+    "incident": {
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "4481",
+    "region": [
+      "019021"
+    ],
+    "state": "MI",
+    "victim_id": "Carhartt"
+  }
+}

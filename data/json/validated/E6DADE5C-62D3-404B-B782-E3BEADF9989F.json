@@ -1,0 +1,130 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Nation-state"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 600000,
+      "data_victim": [
+        "Customer",
+        "Other"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "partner": {
+      "variety": [
+        "Other"
+      ]
+    }
+  },
+  "impact": {
+    "iso_currency_code": "EUR",
+    "notes": "Preliminary estimate of direct damage to the data controller (no less than EUR 111,000).",
+    "overall_amount": 111000,
+    "overall_rating": "Unknown"
+  },
+  "incident_id": "E6DADE5C-62D3-404B-B782-E3BEADF9989F",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23283\nIssue tag Hacking-ext-unknown used as a scaffold, with deviations: sources state the attackers misused the login credentials of an authorized register data recipient (Registru centras: 'a real estate register data recipient's user login credentials were misused'; police: access via hacked Migration Department accounts), so hacking variety is Use of stolen creds (not Unknown) and vector is Partner (partner connection/credential; logins also came 'through systems administered by other institutions') instead of Web application. Asset is S - Database (the national registers) instead of S - Web application.\nVictim: State Enterprise Centre of Registers (Valstybes imone Registru centras), Lithuania, which operates the registers. Industry 92 and government Federal per the issue body ('naics 92, federal'; national-level government). The Migration Department (whose accounts were used) is not coded as a separate victim; it is the credential source, not the data holder. Employee count not found -> Unknown.\nActor: logins originated from an unnamed foreign state (prosecutors); President Nauseda said there were signs it was 'a cyber attack organised by hostile states' -> variety Nation-state. No country named (an opposition MP alleged Russian intelligence without evidence) -> country Unknown. Motive not stated -> Unknown (Espionage is plausible for a state actor; reviewer may decide). No group claimed it.\nTimeline: LRT reports the illegal activity could have started as early as January 2026 (one record created and leaked Jan 9) while others cite March; Registru centras could not say when data was stolen -> incident coded year 2026 only. Identified early April 2026 (an Interior Ministry institution notified the data protection inspectorate on April 3). Public announcement May 22, 2026. dbir_year 2027.\nDiscovery: the investigation began after a report from state institutions; Registru centras says it identified the activity working with other institutions -> coded partner Other (the reporting institution is likely the credential-holding data recipient, but this is not confirmed).\nData: names, dates of birth, national ID (personal) codes, addresses, cadastral info and registry numbers; legal-entity register data. Coded Personal; data_total 600,000 = register records/extracts (covers people and companies, not a count of individuals). No contact, bank or payment data. Encryption not stated -> Stored. Result Infiltrate + Exfiltrate (records copied). LRT: no evidence yet of direct misuse -> data_abuse omitted.\nImpact: direct damage to the data controller estimated at no less than EUR 111,000 (paid register extracts) -> impact.overall_amount 111000 EUR.\nSources: europeaninterest.eu, therecord.media, lrt.lt (issue links), securityweek.com (pipeline comment, verified same incident), registrucentras.lt statement (linked from The Record; did not render here), lrt.lt Lithuanian-language reports. Confidence Medium: actor identity/motive and exact entry method unconfirmed.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "created": "2026-10-08T17:08:32Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Use of stolen creds of an authorized register data recipient; 600,000+ register extracts copied"
+      }
+    ],
+    "github": "23283",
+    "master_id": "E6DADE5C-62D3-404B-B782-E3BEADF9989F",
+    "modified": "2026-11-19T22:00:00Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.europeaninterest.eu/lithuania-investigates-possible-foreign-involvement-in-major-data-leak-of-600000-national-register-entries/; https://therecord.media/lithuania-investigates-theft-of-state-records; https://www.registrucentras.lt/p/pranesimas-apie-asmens-duomenu-saugumo-pazeidima; https://www.lrt.lt/en/news-in-english/19/2942359/hostile-states-behind-massive-data-breach-lithuanian-president-says; https://www.securityweek.com/lithuania-suspects-foreign-involvement-in-data-leak-of-over-600000-national-register-entries/; https://www.lrt.lt/naujienos/verslas/4/2936321/duomenu-vagyste-is-registru-centro-nusiurbta-daugiau-nei-600-tukst-duomenu-irasu; https://www.lrt.lt/naujienos/verslas/4/2941140/pasipiktinimu-banga-rc-duomenys-vogti-jau-sausi-o-zmones-informuoti-tik-dabar; https://www.lrt.lt/naujienos/verslas/4/2941153/tiriant-registru-vagyste-migracijos-departamentas-sako-siuo-metu-nenusalines-darbuotoju",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Attackers used the misused login credentials of an institution authorized to receive data (reported as hacked Migration Department accounts) to log in to Lithuania's state registers run by the State Enterprise Centre of Registers (Registru centras) and generate more than 600,000 register extracts, mainly from the Real Estate and Legal Entities Registers. The data included names, dates of birth, national identification numbers, addresses, cadastral and registry data. Logins came from a foreign state; Lithuania's president said there were signs the attack was organised by hostile states. Unauthorized activity possibly began as early as January 2026 and was identified in early April 2026; the breach was announced May 22, 2026. Direct damage was estimated at no less than EUR 111,000.",
+  "timeline": {
+    "discovery": {
+      "unit": "Months",
+      "value": 3
+    },
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "LT"
+    ],
+    "employee_count": "Large",
+    "government": [
+      "Federal"
+    ],
+    "industry": "92",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "State Enterprise Centre of Registers (Registru centras)"
+  }
+}

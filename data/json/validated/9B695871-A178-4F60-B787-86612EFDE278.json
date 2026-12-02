@@ -1,0 +1,152 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit misconfig"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ExfilSquad"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 440000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 440000,
+      "data_victim": [
+        "Student",
+        "Other"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "9B695871-A178-4F60-B787-86612EFDE278",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24142\nVictim: Newcastle University (Newcastle upon Tyne, UK). Issue label NAICS 61 / body 611 refined to 611310 (Colleges, Universities, and Professional Schools). Staff 6,463 as of 31 July 2025 (ncl.ac.uk figures page) -> 1001 to 10000. Public university/charity, not a government body -> government NA. Region 150154 (Northern Europe), matching corpus GB records.\nConfirmation: the university confirmed (per CyberInsider Aug 10 and Computing Aug 11, 2026) that a \"configuration flaw/issue\" in a connection to one of its admissions systems allowed unauthorised access to personal information; it was alerted to potential unauthorised access on July 27, 2026, corrected the configuration, found no evidence of wider compromise, ransomware or malware, engaged forensic partners and notified the ICO.\nTemplate deviation: issue tags Hacking-ext-unknown; hacking variety coded Exploit misconfig (instead of Unknown) because the victim itself attributes the access to a configuration flaw exploited by an outside party. No Error action coded: the misconfiguration is the exploited weakness, not the breaching action (per style guide, failure to implement a control is not coded as an Error). Vector Web application / asset S - Web application kept from template (admissions system connection; the product was not named). Cloud coded External Cloud Asset(s): CyberPress (Aug 17, 2026) names Newcastle among the 13 published victims of ExfilSquad's Microsoft Dynamics 365 / Power Pages (Dataverse) leak campaign; that method is the researchers' leading theory, not confirmed by the university -> reviewer may prefer Unknown.\nActor: ExfilSquad listed Newcastle on its leak site (first post July 26, 2026) and published the data via torrent on Aug 7, 2026 after an Aug 5 deadline (Resecurity, CyberPress). Resecurity/Bushido Token describe it as a financially motivated pure data-extortion group that threatens to leak data unless paid and does not deploy encryptors -> Organized crime / Financial, country Unknown. Extortion coded (leak-site threat and publication), target/vector Unknown, P - Unknown asset, integrity Alter behavior, data_abuse Yes - Data ransomed. No ransom amount reported.\nData: university-confirmed names, email addresses, telephone numbers and postal addresses -> Personal. ExfilSquad claims ~440,000 records including applicant/student contact info, significant PII and admissions data; the university says admissions records, exam results, passwords and financial details were NOT exposed, so admissions data was not coded. The 440,000 figure is attacker-claimed (records, not confirmed individuals) and is put on Personal; data_total omitted because the university has not disclosed a total. data_victim Student and Other (applicants). Issue lists 'Government' data type; nothing in the sources supports that, so not coded.\nDiscovery: the university was 'alerted' July 27, 2026, one day after the leak-site listing, but the sources do not say by whom -> external Unknown (reviewer may prefer Actor disclosure).\nTimeline: begin date not disclosed; access occurred on or before July 26-27, 2026 -> year 2026 only, dbir_year 2027. Discovery duration not coded (begin unknown).\nSources: issue-linked Resecurity post; added CyberInsider, Computing and CyberPress. Confidence Medium: victim confirmed unauthorised access and data types, but the records count, platform, and timeline rest on attacker claims and third-party research.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-16T18:47:57Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Exploit misconfig in admissions system connection; contact data accessed and copied"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: leak-site listing July 26, 2026 (Aug 5 deadline), data torrented Aug 7, 2026"
+      }
+    ],
+    "github": "24142",
+    "master_id": "9B695871-A178-4F60-B787-86612EFDE278",
+    "modified": "2026-10-16T18:47:57Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.resecurity.com/blog/article/exfilsquad-targets-new-victims-shares-data-via-torrents; https://cyberinsider.com/newcastle-university-confirms-data-breach-after-exfilsquad-claims-440k-records/; https://www.computing.co.uk/news/2026/security/newcastle-university-data-breach-exfilsquad; https://cyberpress.org/exfilsquad-leaks-d365-data/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "The data-extortion group ExfilSquad listed Newcastle University on its leak site in late July 2026, claiming about 440,000 records of applicant and student contact information, PII and admissions data, and published the data via torrent on August 7, 2026. The university confirmed that a configuration flaw in a connection to one of its admissions systems allowed unauthorised access to names, email addresses, phone numbers and postal addresses; it was alerted on July 27, 2026, corrected the configuration, notified the ICO and said admissions records, exam results, passwords and financial data were not exposed.",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "GB"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "611310",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Newcastle University"
+  }
+}

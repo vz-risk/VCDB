@@ -1,0 +1,148 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "bacen"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 1200000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 1200000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "E59B3F51-9EA2-4D89-A11C-EDC68AF926B7",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23323\nCoded with the Hacking-ext-unknown template (issue tag): external actor, hacking variety Unknown, vector Web application, asset S - Web application. No source names the system or entry method; the web application vector/asset is template-derived, not source-stated (iFood is an app/web platform).\nVictim: iFood (iFood.com Agencia de Restaurantes Online S.A.), Brazil. Industry 492000 per the issue body (label NAICS 48-49); a delivery-platform code such as 492210 or 519290 could also be argued. Employee count 1001 to 10000 inferred from a report that 355 layoffs were 6.3% of its Brazil workforce (~5,600).\nTimeline: iFood says the incident occurred in December 2025 and was contained quickly; exact day and discovery date not given. dbir_year 2027 (December is past the Oct 31 cutoff). Public confirmation June 3, 2026.\nActor: BreachForums user 'bacen' posted the data on May 28, 2026 with a ransom/staged-leak threat (deadline June 10). iFood said the material circulating online came from the isolated December 2025 incident, so the extortion is linked to this record and coded as action.social Extortion (target/vector Unknown, P - Unknown asset, integrity Alter behavior). Actor name 'bacen' recorded; it is an individual forum alias with no evidence of an organized crew, so variety Unknown; motive Financial (ransom demand). Whether 'bacen' was the original intruder is not confirmed. A hacker 'Harold' told TecMundo the 1.2M leak is a separate December incident and a larger, newer theft may be real; the 43.8M-record claim is unverified and NOT coded.\nData: names, phone numbers, addresses, CPF numbers -> Personal, 1,200,000 customers (iFood figure). Encryption not stated -> Stored. data_abuse Yes - Data ransomed (ransom/leak threat). iFood did not notify users, citing ANPD criteria.\nDiscovery method not reported -> unknown. Hosting not stated -> cloud Unknown.\nSources: hackread.com (issue link), tecmundo.com.br (linked in the issue quote; not fetchable here), olhardigital.com.br, itforum.com.br. Confidence Medium: hacking method and original actor unknown.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-08T17:08:32Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Unauthorized access (method unknown); customer registration data copied"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: data posted on BreachForums with ransom demand"
+      }
+    ],
+    "github": "23323",
+    "master_id": "E59B3F51-9EA2-4D89-A11C-EDC68AF926B7",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://hackread.com/ifood-confirms-data-breach-brazil-users/; https://www.tecmundo.com.br/seguranca/413622-ifood-confirma-vazamento-de-dados-de-12-milhao-de-clientes-mas-incidente-pode-ser-ainda-maior.htm; https://olhardigital.com.br/2026/06/03/seguranca/ifood-informa-vazamento-de-dados-mas-de-apenas-2-dos-usuarios/; https://itforum.com.br/?p=9624525",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Brazilian food delivery platform iFood confirmed that an unauthorized party obtained registration data (names, phone numbers, addresses and CPF taxpayer numbers) of about 1.2 million users (about 2% of its customer base) in an incident in December 2025. Passwords, payment and bank data were not affected. iFood confirmed the incident on June 3, 2026 after a BreachForums user 'bacen' claimed on May 28, 2026 to have 43.8 million customer records and threatened staged leaks unless a ransom was paid by June 10; iFood denied the 43 million figure.",
+  "timeline": {
+    "incident": {
+      "month": 12,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "BR"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "492000",
+    "region": [
+      "019005"
+    ],
+    "victim_id": "iFood"
+  }
+}

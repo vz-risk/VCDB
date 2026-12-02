@@ -1,0 +1,126 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 1200000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 1200000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Emergency response team"
+      ]
+    }
+  },
+  "incident_id": "4F2A085E-035F-44A1-A039-3F2E372317EE",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/22768\nVictim: Urssaf (Union de recouvrement des cotisations de securite sociale et d'allocations familiales), the French social-contribution collection network that runs the Pajemploi service. NAICS 921190 kept from the issue body (921130 Public Finance or 923130 could also fit). government Federal (national-level public service body). Employee count Large: Urssaf is a national network; no exact headcount found, so the bucket is inferred.\nTemplate deviation (Hacking-ext-unknown): no source describes how the attackers got in or which system held the data, so asset S - Unknown and hacking vector Unknown instead of the template's Web application; hacking variety Unknown. Cloud Unknown. Actor external, variety/motive/country Unknown; no group claimed it and no ransom demand is known (BleepingComputer, SC Media).\nDiscovery: BleepingComputer's Nov 19 update, citing LeMagIt, says ANSSI found the incident after parts of the stolen data appeared on the dark web and informed Urssaf -> external, coded Emergency response team (ANSSI operates CERT-FR; reviewer may prefer Other). The appearance on the dark web is not coded as data_abuse or Financial motive because no sale or misuse was reported.\nTimeline: the attack was detected on November 14, 2025 (announced Nov 17); no begin date is given, so the incident date is the detection date and access may have begun earlier (which could move dbir_year to 2026). dbir_year 2027 from Nov 14, 2025.\nData: names, date and place of birth, postal address, social security number, bank name, Pajemploi number and accreditation number -> Personal. Not compromised: IBANs, emails, phone numbers, passwords (so Bank not coded). Up to 1.2 million people (Urssaf: 'up to'), coded as amount/data_total 1,200,000. Affected are childcare employees of private household employers using Pajemploi -> data_victim Customer (service users). Hacking result Infiltrate + Exfiltrate (Urssaf describes data theft; data surfaced on dark web).\nIssue data: all issue-linked URLs are about this incident. Added Teiss and Le Monde Informatique.",
+    "created": "2026-10-08T17:06:57Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Initial access method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Pajemploi employee personal data stolen"
+      }
+    ],
+    "github": "22768",
+    "master_id": "4F2A085E-035F-44A1-A039-3F2E372317EE",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.connexionfrance.com/news/france-hit-by-major-cyberattack-up-to-12-million-urssaf-users-affected/754175; https://www.bleepingcomputer.com/news/security/french-agency-pajemploi-reports-data-breach-affecting-12m-people/; https://www.scworld.com/brief/data-breach-exposes-info-of-over-a-million-people-at-french-agency; https://www.teiss.co.uk/news/pajemploi-data-breach-exposes-personal-information-of-12-million-childcare-workers-16742; https://www.lemondeinformatique.fr/actualites/lireamp-pajemploi-pirate-1-2-million-de-donnees-de-salaries-volees-98511.html",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Attackers stole personal data from Pajemploi, the Urssaf service French parents use to declare and pay home childcare workers. The attack was detected on November 14, 2025, reportedly by ANSSI after parts of the data appeared on the dark web, and announced by Urssaf on November 17. Data on up to 1.2 million childcare employees of private employers was exposed: names, date and place of birth, postal address, social security number, bank name, and Pajemploi and accreditation numbers; IBANs, emails, phone numbers and passwords were not affected. The intrusion method and actor were not disclosed. Urssaf notified CNIL and ANSSI and filed a criminal complaint.",
+  "timeline": {
+    "incident": {
+      "day": 14,
+      "month": 11,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "FR"
+    ],
+    "employee_count": "Large",
+    "government": [
+      "Federal"
+    ],
+    "industry": "921190",
+    "region": [
+      "150155"
+    ],
+    "victim_id": "Urssaf (Pajemploi)"
+  }
+}

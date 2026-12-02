@@ -1,0 +1,136 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Bank"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "impact": {
+    "overall_rating": "Unknown"
+  },
+  "incident_id": "30589302-DF5F-4867-9A36-F54B658C453D",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24719\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate tag Hacking-ext-unknown: external actor, hacking variety/vector Unknown. The company said 'identified vulnerabilities in our system have been secured', which hints at Exploit vuln, but no source confirms how access was gained, so variety left Unknown. Incident begin date not disclosed; coded Oct 2026 (company became aware 29 Oct 2026), so dbir_year 2027. Public notification was 6 Nov 2026; plus.timeline.notification is deliberately not set because veris checkValidity would then require dbir_year 2028, while the incident itself (aware 29 Oct 2026) falls in the DBIR 2027 window. Record count NOT coded: the issue's 110,000 figure belongs to Alliance Medinet (issue 24718), not Doctor Anywhere; no source gives a count for Doctor Anywhere (it has 3M+ users). data_total omitted. Motive Unknown (no ransom, sale or extortion reported). Discovery method not stated. Asset coded S - Unknown ('our system'); cloud Unknown; role IT per project default. Employee count: ~45 layoffs = 8.1% of workforce in Dec 2024 (hcamag.com) implies ~550 staff, so 101 to 1000. NAICS 621111 from issue body (tag NAICS 62). PHIDBR2019 tag ignored.",
+    "created": "2026-11-30T18:21:03Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Unauthorized access by unknown third party; method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer personal data accessed"
+      }
+    ],
+    "github": "24719",
+    "master_id": "30589302-DF5F-4867-9A36-F54B658C453D",
+    "modified": "2026-11-30T18:21:03Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://mustsharenews.com/healthcare-cyberattacks-moh/; https://malaymail.com/news/singapore/2026/11/07/doctor-anywhere-with-over-three-million-users-in-south-east-asia-reports-personal-data-leak-in-singapore/242293; https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Singapore telemedicine provider Doctor Anywhere Group disclosed on 6 Nov 2026 a 'malicious cyber incident' involving unauthorised access by an unknown third party, of which it became aware on 29 Oct 2026. Customers' names, email addresses, IC and passport numbers, dates of birth, emergency contact details and bank account details were compromised. The company said passwords, login credentials, payment card details, IC images and clinical records were not affected. Identified vulnerabilities were secured and validated by Ensign InfoSecurity; the PDPC and police were notified. Subsidiary Adept Health's clients were also affected.",
+  "timeline": {
+    "compromise": {
+      "unit": "Unknown"
+    },
+    "containment": {
+      "unit": "Unknown"
+    },
+    "discovery": {
+      "unit": "Unknown"
+    },
+    "exfiltration": {
+      "unit": "Unknown"
+    },
+    "incident": {
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "SG"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "621111",
+    "region": [
+      "142035"
+    ],
+    "victim_id": "Doctor Anywhere Group"
+  }
+}

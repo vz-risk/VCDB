@@ -1,0 +1,166 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 119200,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 119200,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "33ACE1EE-0150-47E2-BD2C-5ADE20965D67",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23268\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-extortion used. Access was through stolen Anodot authentication tokens, so hacking Use of stolen creds with vector Partner; Credentials listed per the project's stolen-creds rule (the integration tokens; no count).\nPerspective: coded from Vimeo's perspective because the issue is about Vimeo and has no Partner_Breach tag. The Anodot compromise hit more than a dozen customers; if the team prefers the provider-perspective rule, this should fold into one Anodot-primary record with Vimeo as a secondary victim.\nExtortion: ShinyHunters demanded payment by Apr 30, Vimeo did not pay, 106 GB leaked; Alter behavior coded although the demand failed.\nCount 119,200 from HIBP; Vimeo gave no total. Cloud data warehouse (Snowflake/BigQuery) -> S - Database, External Cloud Asset(s). Employee count >1,100 (BleepingComputer). dbir_year 2027 (April 2026).",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-20T17:50:52Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds (Anodot integration tokens)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Customer and metadata records stolen"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion; 106 GB leaked after refusal"
+      }
+    ],
+    "github": "23268",
+    "master_id": "33ACE1EE-0150-47E2-BD2C-5ADE20965D67",
+    "modified": "2026-11-20T17:50:52Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.bleepingcomputer.com/news/security/vimeo-data-breach-exposes-personal-information-of-119-000-people/; https://www.bleepingcomputer.com/news/security/video-service-vimeo-confirms-anodot-breach-exposed-user-data/; https://www.bleepingcomputer.com/news/security/snowflake-customers-hit-in-data-theft-attacks-after-saas-integrator-breach/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In April 2026 ShinyHunters used authentication tokens stolen from Anodot, a data-anomaly detection SaaS integrator, to reach Vimeo's cloud data warehouse through the Anodot integration, as part of a campaign that hit more than a dozen Snowflake and BigQuery customers. Vimeo disclosed on April 27 that technical data, video titles and metadata, and some customer email addresses were accessed; video content, login credentials and payment cards were not. ShinyHunters demanded a ransom by April 30, failed to extort the company and leaked a 106 GB archive. Have I Been Pwned lists 119,200 affected people, mostly email addresses and some names.",
+  "timeline": {
+    "incident": {
+      "month": 4,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "019021"
+    ],
+    "state": "NY",
+    "victim_id": "Vimeo"
+  }
+}

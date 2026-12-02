@@ -1,0 +1,150 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "PayoutsKing"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 100000,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 100000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "BFA54AB4-1FF7-47ED-81F1-F4132C1106C3",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23419\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-extortion. Claim-only (Tessco never confirmed) -> Suspected, Potentially, confidence Low. The group claimed encryption, but no outage or encryption was reported by the company, so no ransomware block (reviewer may add).\nAmount: 100,000+ individuals' contact info claimed (plus 500,000+ customer Salesforce records, possibly business contacts). Note: issue's record count 615,000,000,000 is bytes, not records.\nDate April 2026 (claim Apr 30), dbir_year 2027. HQ Hunt Valley, MD and NAICS 423690 from general knowledge, not the source. Employee count approximate.",
+    "created": "2026-11-20T19:16:22Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "615 GB allegedly stolen, incl. Salesforce records"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "PayoutsKing leak-site claim"
+      }
+    ],
+    "github": "23419",
+    "master_id": "BFA54AB4-1FF7-47ED-81F1-F4132C1106C3",
+    "modified": "2026-11-20T19:16:22Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.classaction.org/data-breach-lawsuits/tessco-april-2026",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On April 30, 2026 the PayoutsKing cybercrime group claimed on its leak site that it had exfiltrated and encrypted 615 GB of data from wireless connectivity distributor Tessco, including contact information for more than 100,000 people and Salesforce records for more than 500,000 customers. A May 14 report said Social Security numbers, birth dates, email addresses, phone numbers, names and addresses may have been compromised. Tessco had not confirmed the breach.",
+  "timeline": {
+    "incident": {
+      "month": 4,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "423690",
+    "region": [
+      "019021"
+    ],
+    "state": "MD",
+    "victim_id": "Tessco Technologies"
+  }
+}

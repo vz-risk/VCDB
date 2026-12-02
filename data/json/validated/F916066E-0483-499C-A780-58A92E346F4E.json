@@ -1,0 +1,129 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Ideology"
+      ],
+      "name": [
+        "wikkid"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Activist"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 536000,
+          "variety": "Personal"
+        },
+        {
+          "amount": 536000,
+          "variety": "Payment"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 536000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "F916066E-0483-499C-A780-58A92E346F4E",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23039\nSources: TechCrunch (issue link) and TechRadar (new source). Both are about this incident.\nTemplate Hacking-ext-unknown. Deviations: actor is named hacktivist 'wikkid' (variety Activist, motive Ideology: says they target apps used to spy on people; no sale or extortion reported). Hacking variety Exploit vuln instead of Unknown: sources say a 'trivial' bug in the vendor website was used, and checkout pages returned customer/transaction data by invoice number without a password (looks like an IDOR/broken access control, but the exact flaw is not named). Vector Web application, asset S - Web application.\nVictim: Struktura (Ukraine) per TechCrunch's attribution; the forum post and storefront use the name 'Ersten Group' (claims to be UK-based). Reviewer may decide which name to use. NAICS 511210 from issue (Software Publishers; NAICS 2022 equivalent 513210). Employee count not found -> Unknown.\nData: about 536,000 lines of payment records -> Personal (email addresses) and Payment (card type + last 4 digits, amount); amount 536000 is lines/records, not confirmed unique people. data_victim Customer. Encryption not stated -> Stored. security_incident Confirmed: vendor did not confirm, but TechCrunch verified the data via password resets and matching invoice numbers on the vendor's checkout pages.\ndata_abuse 'Yes - Posted on personal forum': the dataset was published on a hacking forum. Discovery: Actor disclosure (actor posted the data and spoke to TechCrunch).\nTimeline: TechRadar says the attack happened earlier in February 2026; exact date unknown -> 2026-02. dbir_year 2027.\nConfidence Medium: actor, action and asset are sourced, but the exact flaw and the victim's corporate identity are not fully settled and the vendor never confirmed.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Posted on personal forum"
+      }
+    },
+    "created": "2026-10-08T17:06:11Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Website bug exploited to scrape customer payment records"
+      }
+    ],
+    "github": "23039",
+    "master_id": "F916066E-0483-499C-A780-58A92E346F4E",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://techcrunch.com/2026/02/09/hacktivist-scrapes-over-500000-stalkerware-customers-payment-records/; https://www.techradar.com/pro/security/huge-stalkerware-data-breach-sees-500-000-records-leaked-by-hacktivists",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In early February 2026 a hacktivist using the handle 'wikkid' used a trivial bug in the website of a consumer stalkerware vendor to scrape about 536,000 customer payment records and posted them on a hacking forum. The vendor sells phone-tracking and monitoring apps such as Geofinder, uMobix, Peekviewer (formerly Glassagram) and Xnspy. The forum post named it 'Ersten Group', a self-described UK startup, but TechCrunch traced the data to Struktura, a Ukrainian company with an identical website. The records contain customer email addresses, the product bought, amount paid, card type and last four card digits. TechCrunch verified the data. The vendor did not respond.",
+  "timeline": {
+    "incident": {
+      "month": 2,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "UA"
+    ],
+    "employee_count": "Small",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "150151"
+    ],
+    "victim_id": "Struktura"
+  }
+}

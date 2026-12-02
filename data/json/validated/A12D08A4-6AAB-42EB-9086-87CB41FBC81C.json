@@ -1,0 +1,140 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "Nexus"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 153000000,
+          "variety": "Personal"
+        },
+        {
+          "amount": 579000,
+          "variety": "Medical"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 153000000,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "A12D08A4-6AAB-42EB-9086-87CB41FBC81C",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24371\nVictim: IDScan.net (New Orleans, LA), an ID-verification and document-scanning provider whose cloud platform stores ID scans captured by its customers (rental car agencies, retailers, entertainment venues, cannabis dispensaries). The issue has no NAICS tag; coded 518210 (data processing/hosting) because the breached asset is IDScan's cloud platform holding customer-captured scans (511210 software publishers is a reasonable alternative). Employee count: company profile (bitscale) lists ~60 -> 11 to 100.\nPerspective: IDScan is the primary victim (the provider whose platform was accessed). The downstream businesses that scanned the IDs (e.g. the rental car company in the Ars Technica story) are not named in any source, so victim.secondary is not coded.\nStatus: Confirmed. IDScan's Sept 4, 2026 notice says it received information around Sept 1 that an unauthorized third party may have accessed and/or copied customer information on its cloud platform; it secured systems, hired specialists, is cooperating with federal law enforcement (FBI New Orleans field office opened an inquiry per Krebs) and offers credit monitoring. data_disclosure Yes (confirmed unauthorized access to the platform holding the data, plus scans actually offered for sale).\nActor: unnamed operators of the 'Nexus' dark web ID-theft service, which sold the scans (e.g. $100 per license) -> motive Financial (data for sale); variety Unknown; country Unknown (the service was advertised on a Russian-language cybercrime forum, which does not establish location). Nexus went offline shortly after Krebs' report.\nAction: Template Hacking-ext-unknown applied as is: hacking variety Unknown, vector Web application, asset S - Web application (IDScan's cloud platform). No source states the access method. Nexus claimed to be siphoning images as they were collected (the Ars author's license appeared within hours of a car rental scan), suggesting ongoing access, but the mechanism is unknown. Asset cloud: Unknown - IDScan calls it 'our cloud platform' but no source says whether it is self-hosted or on a third-party cloud provider.\nData (attacker-claimed volumes, not victim-confirmed): 153 million US/Canadian driver's licenses, 10 million ID cards, 3 million travel documents and 579,000 medical cards (incl. marijuana dispensary cards); Krebs says >170 million people. Scans include front/back images plus infrared and ultraviolet scans and timestamps. IDScan confirms names and driver's license / government ID numbers. Coded Personal (amount 153,000,000, the issue's count of driver's licenses) and Medical (amount 579,000, medical/dispensary cards, attacker-claimed). data_total omitted: IDScan has not given a count, the listing figures are attacker claims and the document categories overlap by person. data_victim Customer (individuals scanned by IDScan's business customers; Other would also be defensible). data_abuse Yes (data actively sold on Nexus).\nDiscovery: external Actor disclosure - the data surfaced via the actor's public sale listing (Krebs' source alerted him Aug 31; IDScan was informed around Sept 1). Unrelated 3rd party would also be defensible.\nTimeline: access begin date unknown. Coded Aug 2026 (listing live and selling recently scanned IDs by Aug 31, 2026); compromise duration Unknown. dbir_year 2027.\nSources: issue-linked Ars Technica article could not be fetched (site blocked to the fetcher) and is included in reference; facts taken from Help Net Security (IDScan confirmation), CyberInsider, Cybernews and Malwarebytes. Confidence Medium: actor and action variety Unknown, record counts attacker-claimed.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes"
+      }
+    },
+    "created": "2026-10-16T18:49:20Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Access to IDScan cloud platform, method unknown"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "ID scans copied and sold on Nexus"
+      }
+    ],
+    "github": "24371",
+    "master_id": "A12D08A4-6AAB-42EB-9086-87CB41FBC81C",
+    "modified": "2026-10-16T18:49:20Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://arstechnica.com/security/2026/09/my-drivers-license-is-one-of-153-million-for-sale-on-a-new-dark-website/; https://www.helpnetsecurity.com/2026/09/11/idscan-net-data-breach-153-million-drivers-licenses/; https://cyberinsider.com/idscan-confirms-breach-linked-to-massive-drivers-license-leak/; https://cybernews.com/security/drivers-licenses-for-sale-following-idscan-breach-allegations/; https://www.malwarebytes.com/?p=459742",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In late August 2026 a dark web ID-theft service called Nexus was found selling more than 153 million US and Canadian driver's license scans (front/back, infrared and ultraviolet images) plus millions of other ID, travel and medical cards. The scans were traced to IDScan.net, a New Orleans ID-verification provider used by rental car agencies, retailers and dispensaries. IDScan confirmed that an unauthorized third party may have accessed and copied customer information on its cloud platform, exposing names and driver's license or other government ID numbers. The FBI opened an investigation; the access method has not been disclosed.",
+  "timeline": {
+    "compromise": {
+      "unit": "Unknown"
+    },
+    "incident": {
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "518210",
+    "region": [
+      "019021"
+    ],
+    "state": "LA",
+    "victim_id": "IDScan.net"
+  }
+}

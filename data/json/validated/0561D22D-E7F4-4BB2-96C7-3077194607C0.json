@@ -1,0 +1,137 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Mail"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 145918,
+          "variety": "Personal"
+        },
+        {
+          "amount": 126953,
+          "variety": "Medical"
+        },
+        {
+          "variety": "Bank"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 145918,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "0561D22D-E7F4-4BB2-96C7-3077194607C0",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/22793\nVictim: Delta Dental of Virginia (non-profit dental and vision benefits plan, Roanoke, VA). NAICS changed from the issue's 621210 (Offices of Dentists) to 524114 (Direct Health and Medical Insurance Carriers): DDVA is a dental benefits insurer, not a dental practice. government NA (private non-profit). Employee count 101 to 1000 inferred (Enlyft 50-200; FinalScout lists 162 people).\nTemplate deviation (Hacking-ext-unknown): sources describe compromise of a single employee email account, so asset is S - Mail (not S - Web application) and hacking vector is Unknown (how the account was accessed is not stated). Hacking variety Unknown. Cloud Unknown. Actor external, variety/motive Unknown, no group claim, no ransom or misuse reported (DDVA: no evidence of misuse).\nTimeline: unauthorized access began March 21, 2025 (Maine AG, SecurityWeek, HIPAA Journal); suspicious activity identified and account secured April 23, 2025 -> discovery 33 days, internal variety Unknown. Containment same day as discovery not coded. Notices mailed Nov 21, 2025. dbir_year 2026. The Maine AG portal's discovery date (08-22-2032) is a data-entry error.\nData: names, SSNs, government ID / driver's license numbers, financial information, and PHI (medical and health insurance information) (HIPAA Journal). 145,918 notified (Maine AG) -> Personal amount and data_total; HHS OCR lists 126,953 with PHI -> Medical amount. 'Financial information' coded as Bank without amount (sources do not say whether this is account numbers; reviewer may drop it). data_disclosure Yes: confirmed unauthorized access to the mailbox; DDVA says emails and attachments may have been viewed or acquired, so hacking result is Infiltrate only (exfiltration not confirmed).\nIssue data: both issue-linked URLs are about this incident. Added HIPAA Journal. PHIDBR2019 label ignored per skill.",
+    "created": "2026-10-08T17:06:57Z",
+    "dbir_year": 2026,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Employee email account accessed, method not disclosed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Emails and attachments with PII/PHI viewed or acquired"
+      }
+    ],
+    "github": "22793",
+    "master_id": "0561D22D-E7F4-4BB2-96C7-3077194607C0",
+    "modified": "2026-10-09T16:23:56Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.securityweek.com/146000-impacted-by-delta-dental-of-virginia-data-breach/; https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/e5a1eea0-555d-431d-a960-8cf968c49e11.html; https://www.hipaajournal.com/delta-dental-virginia-data-breach-2025/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "An unauthorized third party accessed an employee email account at Delta Dental of Virginia, a non-profit dental and vision benefits provider in Roanoke, Virginia, from March 21 to April 23, 2025, when DDVA identified suspicious activity and secured the account. Emails and attachments containing names, Social Security numbers, government ID and driver's license numbers, financial information and protected health information may have been viewed or taken. DDVA notified 145,918 people in November 2025 (126,953 reported to HHS) and offered 12 months of credit monitoring.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 33
+    },
+    "incident": {
+      "day": 21,
+      "month": 3,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "524114",
+    "region": [
+      "019021"
+    ],
+    "state": "VA",
+    "victim_id": "Delta Dental of Virginia"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "action": {
+    "error": {
+      "variety": [
+        "Misconfiguration"
+      ],
+      "vector": [
+        "Carelessness"
+      ]
+    }
+  },
+  "actor": {
+    "internal": {
+      "motive": [
+        "NA"
+      ],
+      "variety": [
+        "System admin"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 9042977,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 9042977,
+      "data_victim": [
+        "Customer",
+        "Other"
+      ],
+      "state": [
+        "Stored unencrypted",
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Security researcher"
+      ]
+    }
+  },
+  "incident_id": "B6F60C93-5BCC-45BD-BBCD-1FCC8581094E",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "dhylender/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24221\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nTemplate Error-int-misconfig-srv used: internal System admin, Misconfiguration, Carelessness, S - Database, discovery external Security researcher. data_disclosure Yes per the template convention (researcher viewed the data); no evidence of other access.\nState Stored unencrypted: sources say the database was unencrypted and not password-protected.\nData: facial/biometric images -> Personal (no biometric enum); 9,042,977 is an image-file count used as the amount. data_victim Customer (users' uploads) and Other (people pictured).\nDate: exposure start unknown; found and reported August 2026 -> 2026-08, dbir_year 2027. Hosting not named -> cloud Unknown. NAICS 519290 (web search portals / other information services) from the issue's 5142. Employee count not found.",
+    "created": "2026-11-20T17:50:52Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "err",
+        "actor": "int",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Database misconfigured and publicly exposed, found by researcher"
+      }
+    ],
+    "github": "24221",
+    "master_id": "B6F60C93-5BCC-45BD-BBCD-1FCC8581094E",
+    "modified": "2026-11-20T17:50:52Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.techradar.com/pro/security/over-9-million-facial-recognition-images-leaked-in-major-breach-at-reverse-image-search-and-identity-verification-service; https://www.biometricupdate.com/202608/claritychecks-exposed-biometric-databases-present-major-identity-theft-fraud-risk; https://www.techbuzz.ai/articles/claritycheck-exposes-9m-facial-images-in-database-breach",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "ClarityCheck, a US-registered reverse phone, email and image lookup and identity verification service, left an unencrypted, non-password-protected database publicly accessible. It held 9,042,977 image files (450.2 GB) in folders labeled 'faces' and 'profiles', including profile pictures, screenshots and photographs that users had uploaded, showing adults, teenagers and children. Security researcher Jeremiah Fowler found the database and notified the company, which restricted access; the exposure was reported in August 2026. Fowler found no evidence of exploitation or dark web distribution, and how long the database was open is unknown.",
+  "timeline": {
+    "incident": {
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Small",
+    "government": [
+      "NA"
+    ],
+    "industry": "519290",
+    "region": [
+      "019021"
+    ],
+    "victim_id": "ClarityCheck"
+  }
+}

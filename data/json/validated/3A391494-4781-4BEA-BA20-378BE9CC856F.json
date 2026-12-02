@@ -1,0 +1,144 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 6998886,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Sensitive Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 6998886,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "3A391494-4781-4BEA-BA20-378BE9CC856F",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23513\nTemplate Hacking-ext-unknown used as scaffold. Deviations: (1) hacking variety coded Use of stolen creds instead of Unknown. The company says malicious activity on Mar 16, 2026 'targeted one of the Company's employees', and its response included disabling 'the compromised credentials and unauthorized sessions' (BleepingComputer, TechCrunch, eSecurityPlanet). How the credentials were compromised is not stated. Malwarebytes says the incident 'began with a targeted phishing attack on a single employee', but the notice letter does not say phishing, so no social/Phishing action is coded. Add it if a primary source confirms phishing. (2) Vector Unknown and asset S - Unknown (the notice mentions taking 'affected server devices' offline) instead of Web application, because no source names a web application.\nVictim: AssuranceAmerica Managing General Agency, LLC (Atlanta, GA), the entity that filed the notices. It is a nonstandard auto insurer working through 9,500+ independent agents in 14 states. Issue label NAICS 52 and body 524; coded 524210 (insurance agencies, which includes managing general agencies). The affiliated carrier would be 524126 if reviewers prefer to code the insurer. Employee count 207 (Built In) -> 101 to 1000.\nTimeline: attack Mar 16, 2026; suspicious activity detected Mar 17 (discovery 1 day); file review completed Jun 15; notices from about Jun 17 (CA AG posting) to Jul 10 (Indiana listing). dbir_year 2027.\nData: per the CA AG sample notice: names plus contact info, auto policy/account info, driver/vehicle info, claims info, driver's license numbers, Tax ID info and SSNs. Coded Personal 6,998,886, plus Sensitive Personal (SSN/Tax ID/driver's license; number of people not given). data_total 6,998,886 per the Maine AG filing (BleepingComputer, TechRadar; Indiana listing also ~6.99M). The issue's 611,000 is the South Carolina count only (611,046). WFAA/DataBreaches.net's 1.1 million is the sum of early state filings (SC 611,046; TX 500,987; WA 8,950; MA 3,569; VT 272). Encryption state not stated -> Stored. The notice says files were 'copied' -> Exfiltrate.\nActor: unidentified. No ransomware group, leak-site claim or ransom demand is reported, and TechCrunch's questions on contact with the hackers and ransom payment went unanswered -> external, variety/motive/country Unknown; data_abuse omitted. Discovery: company detected suspicious activity on its own systems -> internal, method Unknown. Hosting not stated -> cloud Unknown.\nConfidence Medium: actor unknown, initial-access method only partly described.\nSources: WLTX (issue), WUSA9, WLTX video, ABC10, WFAA, DataBreaches.net, PR Newswire, DocumentCloud notice (fetch failed), TechCrunch, Gizmodo, heise, Yahoo, GlobeNewswire, TechRadar, Malwarebytes, Insurance Business, ad-hoc-news, BleepingComputer, CA AG listing and sample notice, CM-Alliance July 2026 roundup (issue-linked; its quoted summary is about an unrelated MCBS breach, but the page also lists AssuranceAmerica), plus eSecurityPlanet.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "created": "2026-10-16T18:49:32Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "unk",
+        "attribute": "unk",
+        "summary": "Employee targeted; credentials compromised by undisclosed method"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Use of stolen creds to access IT systems"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data files copied"
+      }
+    ],
+    "github": "23513",
+    "master_id": "3A391494-4781-4BEA-BA20-378BE9CC856F",
+    "modified": "2026-11-19T22:00:00Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.wltx.com/article/news/crime/assuranceamerica-breach-south-carolina/101-0620b0fa-9571-4ec7-bece-89843b77e571; https://www.wusa9.com/article/news/nation-world/assuranceamerica-data-breach-social-security-what-to-know/507-3a00baba-d58e-47c8-992a-b17eebe61b71; https://www.wltx.com/video/news/crime/social-security-numbers-of-600000-south-carolinians-may-be-exposed-in-auto-insurance-data-breach/101-23b76958-f523-45f4-a798-01b3e58c4737; https://www.abc10.com/article/news/nation-world/assuranceamerica-data-breach-social-security-what-to-know/507-3a00baba-d58e-47c8-992a-b17eebe61b71; https://www.wfaa.com/article/news/nation-world/assuranceamerica-data-breach-social-security-what-to-know/507-3a00baba-d58e-47c8-992a-b17eebe61b71; https://databreaches.net/2026/06/28/assuranceamerica-breach-may-have-affected-more-than-1-1-million-people-in-seven-states/; https://www.prnewswire.com/news-releases/assuranceamerica-managing-general-agency-llc-data-breach-alert-edelson-lechtzin-llp-launches-investigation-into-exposure-of-personal-information-302812704.html; https://www.documentcloud.org/documents/28433184-assuranceamerica-data-breach-notice/; https://techcrunch.com/2026/07/08/another-massive-data-breach-exposed-millions-of-drivers-license-numbers/; https://gizmodo.com/millions-of-drivers-license-numbers-exposed-in-massive-data-breach-2000783184; https://www.heise.de/en/news/Massive-data-theft-at-US-auto-insurer-affects-nearly-7-million-customers-11358778.html; https://www.yahoo.com/news/us/articles/nearly-7-million-driver-license-180717322.html; https://www.globenewswire.com/news-release/2026/07/09/3324528/0/en/assuranceamerica-data-breach-edelson-lechtzin-llp-launches-class-action-investigation.html; https://www.techradar.com/pro/security/insurance-company-assuranceamerica-exposes-6-9-million-drivers-following-major-data-breach-heres-what-we-know; https://www.malwarebytes.com/it/blog/data-breaches/2026/07/6-9-million-drivers-license-numbers-stolen-from-assuranceamerica; https://www.insurancebusinessmag.com/us/news/cyber/class-action-investigation-launched-following-assuranceamerica-data-breach-581930.aspx; https://www.ad-hoc-news.de/wissenschaft/datenpanne-assuranceamerica-7-millionen-fuehrerscheinnummern-gestohlen/69732100; https://www.bleepingcomputer.com/news/security/assuranceamerica-data-breach-exposes-records-of-69-million-drivers/; https://oag.ca.gov/ecrime/databreach/reports/sb24-625034; https://oag.ca.gov/system/files/AA%20-%20Individual%20Notice%20Letter%20-%20CA.pdf; https://www.cm-alliance.com/cybersecurity-blog/major-cyber-attacks-data-breaches-ransomware-attacks-in-july-2026; https://www.esecurityplanet.com/threats/assuranceamerica-data-breach-exposes-nearly-7-million-drivers/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "On March 16, 2026, an attacker targeted an employee of Atlanta-based nonstandard auto insurer AssuranceAmerica Managing General Agency. Using the compromised credentials, the attacker accessed parts of the company's IT systems and copied data files. The company detected the activity on March 17 and finished reviewing the files on June 15. It notified 6,998,886 people, according to the Maine AG filing. Exposed data included names, contact information, auto policy and claims details, driver and vehicle information, driver's license numbers, Tax IDs and Social Security numbers. The attacker has not been identified.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 1
+    },
+    "incident": {
+      "day": 16,
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "524210",
+    "region": [
+      "019021"
+    ],
+    "state": "GA",
+    "victim_id": "AssuranceAmerica Managing General Agency, LLC"
+  }
+}

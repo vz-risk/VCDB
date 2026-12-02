@@ -1,0 +1,199 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "result": [
+        "Infiltrate"
+      ],
+      "target": [
+        "End-user or employee",
+        "Unknown"
+      ],
+      "variety": [
+        "Pretexting",
+        "Extortion"
+      ],
+      "vector": [
+        "Phone",
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "ShinyHunters"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "S - Database"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Payment"
+        },
+        {
+          "variety": "Bank"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Patient",
+        "Customer",
+        "Employee"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "96C2E459-3F58-48FB-B170-922E87A1EE7E",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/24300\nVictim: McKesson Corporation (Irving, TX), US pharmaceutical and medical-supply distributor. Issue NAICS 42 / 4242 refined to 424210 (Drug and druggists' sundries merchant wholesalers). Employee count: ~43,000 in FY2026 (annual report via tickerleague) -> 25001 to 50000.\nTemplates: the issue carries both Hacking-ext-unknown and Malware-ext-Ransomware-databreach. No source reports malware or encryption; every source describes data theft and extortion only ('pay or leak'). So the ransomware template was NOT applied: no action.malware, no Software installation / Obscuration / Interruption. Coded as hack-and-extort instead. McKesson warned customers of possible intermittent service degradation it 'believes may be related' (Help Net Security, SC Media), while SecurityWeek quotes it saying services were not affected; availability not coded because of that conflict and the vague wording.\nAction (attacker-sourced, NOT confirmed by McKesson): ShinyHunters says it vished several McKesson employees (reportedly using lookalike domain mckesson[.]claims), took over their Okta SSO accounts, and used them to reach McKesson's Salesforce and Snowflake environments. Coded social Pretexting (vector Phone, target End-user or employee), hacking Use of stolen creds (vector Web application), per the attacker-claim rule. McKesson itself confirmed only 'unauthorized access to third-party applications and data exfiltration'. Extortion: demand of $55,236,150 with a 72-hour deadline, later a Sept 1, 2026 deadline on the Tor leak site; the group says McKesson never responded -> social Extortion (vector Unknown), integrity Alter behavior coded even though the demand was apparently ignored. HIBP says the group published a large corpus attributed to McKesson -> data_abuse Yes - Data ransomed.\nAssets: S - Web application (Salesforce), S - Database (Snowflake), P - End-user or employee (vished staff); cloud External Cloud Asset(s) (SaaS platforms). The Okta SSO accounts were abused, not the Okta service itself, so no S - Authentication asset. Salesforce/Snowflake/Okta were not breached as platforms, so the provider rule does not apply; McKesson is the victim.\nActor: ShinyHunters, extortion crew -> Organized crime, Financial; country Unknown. McKesson has not named the group; attribution rests on the leak-site listing and press.\nData: McKesson's notice lists names, addresses, phone, email, patient IDs, DOB, health insurance incl. Medicaid/Medicare IDs, diagnoses, medications, test results, medical images, billing/claims/payment info incl. card and banking details, and SSNs -> Medical, Personal, Payment, Bank. ShinyHunters also claims employee, physician and clinic data and internal Salesforce records -> Internal, data_victim Employee (attacker-claimed). data_victim Patient, Customer (subset of customers in the Oncology & Multispecialty and Medical-Surgical units), Employee. No amounts coded and data_total omitted: 284 million is the attacker's count of rows, not people (HIPAA Journal, Cybernews); HIBP loaded 6.4M unique email addresses (marketing recipients, patients, staff and provider contacts), which is a lower bound and not a person count; McKesson has not given a number of affected individuals and no HHS filing was found.\nTimeline: ShinyHunters claims ~1 TB was exfiltrated over four days, Aug 21-25, 2026 (BleepingComputer via HIPAA Journal and Cybernews); McKesson detected the incident Aug 25 and filed an 8-K Aug 28. Incident coded 2026-08-21 (attacker-sourced start), exfiltration and discovery 4 days. dbir_year 2027. SecurityWeek's issue-comment summary says 'August 25, 2024'; that is a typo in the pipeline summary, the article says 2026.\nDiscovery: McKesson says it discovered the incident on Aug 25 but not how; coded unknown rather than Actor disclosure.\nIssue data notes: the FreightWaves link in the issue comments is a Ceva Logistics article with a short McKesson item (service degradation, employee data stolen, $55M demand); kept as a reference.\nConfidence Medium: McKesson confirmed access and exfiltration and multiple reputable outlets report it, but the access method, systems and data scope are attacker claims. Sources: Help Net Security, HIPAA Journal, Cybernews, SecurityWeek, FreightWaves (issue); added SC Media and HIBP.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-10-16T18:49:45Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Pretexting: vishing calls to employees (attacker claim)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds: Okta SSO accounts used to reach Salesforce/Snowflake"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "About 1 TB of patient, customer and employee data exfiltrated"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion: $55M demand, leak-site listing, data published"
+      }
+    ],
+    "github": "24300",
+    "master_id": "96C2E459-3F58-48FB-B170-922E87A1EE7E",
+    "modified": "2026-11-19T22:00:00Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://www.helpnetsecurity.com/2026/08/31/healthcare-company-mckesson-data-breach/; https://www.hipaajournal.com/mckesson-data-breach/; https://cybernews.com/news/mckesson-breached-shinyhunters-claims-284m-records/; https://www.securityweek.com/mckesson-confirms-data-breach-as-attacker-deadline-looms/; https://www.freightwaves.com/news/ceva-logistics-sued-over-theft-of-employee-records-during-data-breach; https://www.scworld.com/brief/mckesson-discloses-data-breach-after-shinyhunters-claims-theft-of-284-million-records; https://haveibeenpwned.com/Breach/McKesson",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "McKesson detected a cybersecurity incident on August 25, 2026 involving unauthorized access to third-party applications and exfiltration of data on a subset of customers in its Oncology & Multispecialty and Medical-Surgical units. ShinyHunters claimed it vished employees, took over Okta SSO accounts and pulled about 1 TB (claimed 284 million rows) of patient, billing, physician and employee data from McKesson's Salesforce and Snowflake environments between August 21 and 25. The group demanded about $55 million, listed McKesson on its leak site and later published data; HIBP loaded 6.4 million email addresses.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 4
+    },
+    "exfiltration": {
+      "unit": "Days",
+      "value": 4
+    },
+    "incident": {
+      "day": 21,
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "25001 to 50000",
+    "government": [
+      "NA"
+    ],
+    "industry": "424210",
+    "region": [
+      "019021"
+    ],
+    "state": "TX",
+    "victim_id": "McKesson Corporation"
+  }
+}

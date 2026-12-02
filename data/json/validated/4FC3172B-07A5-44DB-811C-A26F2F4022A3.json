@@ -1,0 +1,144 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Mail"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 12233087,
+          "variety": "Personal"
+        },
+        {
+          "amount": 7616173,
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 12233087,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "4FC3172B-07A5-44DB-811C-A26F2F4022A3",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23515\nTemplate Hacking-ext-exploit-vuln used as scaffold. Deviation: hacking vector coded Unknown instead of Web application. Sources say only that attackers exploited a previously unknown (zero-day) flaw in unnamed third-party software used by the email platform. Rescana and Tech Insider map it to MITRE T1190 (exploit public-facing application), but that is their own classification and does not show a web application was the vector. Asset is S - Mail, the shared ISP email platform (accounts, webmail and mail storage).\nVictim / provider perspective: the issue title centres on BIGLOBE, but the breached system is the email platform KDDI Corporation operates for ISPs. Coded per the provider-breach rule: KDDI is the primary victim and the six ISPs whose customer accounts sat on the platform are victim.secondary (STNet, KDDI Web Communications, JCOM, Chubu Telecommunications, NIFTY, BIGLOBE). BIGLOBE and KDDI Web Communications are KDDI subsidiaries. KDDI's own au/UQ mobile mail services run on separate infrastructure and were not affected. Industry: issue label NAICS 51, issue body 5171 and comment 517311. Coded 5171 (2022 NAICS Wired and Wireless Telecommunications Carriers), which covers KDDI's mobile and fixed business. Secondary NAICS: ISPs/carriers 5171, KDDI Web Communications 518210 (hosting). Employee count 73,198 consolidated (KDDI profile, Mar 31 2026) -> 50001 to 100000.\nTimeline: per KDDI's July 6 update (BleepingComputer, ad-hoc-news, Tech Insider), first unauthorized access was May 16, 2026. KDDI discovered and blocked it on June 17 (discovery ~32 days, coded Days 32). A forensic audit on June 23 confirmed the flaw was closed. Initial disclosure came June 23 (Register), and the counts were published July 6. dbir_year 2027. Tech Insider's '52 days containing' line actually measures exploit-to-disclosure, not containment.\nData: first reports (June) said up to 14.22 million current and former accounts. The July 6 update gives 12,233,087 email addresses (BleepingComputer; Tech Insider citing Japan Times gives 12,231,954) and 7,616,173 passwords. Per ISP (ad-hoc-news): BIGLOBE ~5.01M addresses/IDs and >4.6M passwords; NIFTY ~2.24M addresses and >1.8M passwords; no counts for the others. Coded Personal 12,233,087 (email addresses), Credentials 7,616,173, data_total 12,233,087 (BleepingComputer figure; the 14.2M in the issue is the earlier upper bound). Some passwords were hashed/encrypted and the share in plaintext is not disclosed, so state is Stored only. KDDI says data 'may have been obtained' and reported no secondary damage as of June 28, so Exfiltrate result and data_abuse are left out. data_disclosure Yes because the attacker had confirmed access to the platform holding the data.\nActor: unidentified external party -> variety, motive, country Unknown. Discovery: KDDI detected the intrusion itself; method not stated -> internal Unknown. Hosting not stated -> cloud Unknown.\nConfidence Medium: actor unknown, vulnerable software unnamed.\nSources: Security Affairs (issue), Rescana, TechRadar (June 29), SC Media, The Register, Privacy Guides roundup, ad-hoc-news, Tech Insider (all issue-linked), plus BleepingComputer (July 8) and The Record (July 7).",
+    "created": "2026-10-16T18:49:32Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Exploit vuln (zero-day in third-party software) on ISP email platform"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Email addresses and passwords accessed"
+      }
+    ],
+    "github": "23515",
+    "master_id": "4FC3172B-07A5-44DB-811C-A26F2F4022A3",
+    "modified": "2026-10-16T18:49:32Z",
+    "sub_source": "priority"
+  },
+  "reference": "https://securityaffairs.com/194387/data-breach/kddi-data-breach-impacts-up-to-14-2-million-email-accounts-at-six-isps.html; https://www.rescana.com/post/kddi-email-system-breach-exposes-up-to-14-2-million-credentials-across-six-japanese-isps; https://www.techradar.com/pro/security/over-14-million-login-credentials-leaked-from-six-isps-in-major-data-breach-heres-what-we-know; https://www.scworld.com/brief/kddi-discloses-data-breach-affecting-up-to-14-2-million-customers; https://www.theregister.com/cyber-crime/2026/06/24/you-have-got-to-be-kddi-ng-japanese-telco-exposes-142-million-managed-email-credentials/5260555; https://discuss.privacyguides.net/t/data-breach-roundup-june-26-july-2-2026/38976; https://www.ad-hoc-news.de/wissenschaft/kddi-datenpanne-12-2-millionen-e-mail-adressen-gestohlen/69715633; https://tech-insider.org/kddi-data-breach-2026/; https://bleepingcomputer.com/news/security/japanese-telecom-giant-kddi-says-data-breach-affects-12-million-people; https://therecord.media/major-japanese-telco-cyberattack-12-million-emails",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Starting May 16, 2026, an unidentified attacker exploited a zero-day flaw in third-party software on the shared email platform KDDI operates for Japanese ISPs. KDDI detected and blocked the intrusion on June 17. It later reported that 12.2 million email addresses and 7.6 million passwords, some hashed or encrypted, belonging to customers of STNet, KDDI Web Communications, JCOM, Chubu Telecommunications, NIFTY and BIGLOBE may have been obtained. Initial reports said up to 14.22 million accounts. Affected ISPs forced password resets.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 32
+    },
+    "incident": {
+      "day": 16,
+      "month": 5,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "JP"
+    ],
+    "employee_count": "50001 to 100000",
+    "government": [
+      "NA"
+    ],
+    "industry": "5171",
+    "region": [
+      "142030"
+    ],
+    "secondary": {
+      "amount": 6,
+      "victim_id": [
+        "STNet, Inc.; 5171",
+        "KDDI Web Communications Inc.; 518210",
+        "JCOM Co., Ltd.; 5171",
+        "Chubu Telecommunications Co., Inc.; 5171",
+        "NIFTY Corporation; 5171",
+        "BIGLOBE Inc.; 5171"
+      ]
+    },
+    "victim_id": "KDDI Corporation"
+  }
+}
