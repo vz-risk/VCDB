@@ -1,0 +1,136 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "GB"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "Scattered Spider"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "amount": 5000,
+          "variety": "Bank"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "74158D7B-2219-4E57-9FA2-CE4116B1282C",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "planglois925/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/21125\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-unknown used as scaffold (issue tags Hacking, Hacking-ext-unknown). Initial access method is not stated in the sources (Scattered Spider is known for social engineering/SIM swapping, but not confirmed for this intrusion) -> hacking variety Unknown, vector Unknown; asset S - Web application kept per template for the Oyster refunds / online customer systems.\nActor: Scattered Spider members Thalha Jubair (20, London) and Owen Flowers (18, Walsall) pleaded guilty under the Computer Misuse Act (June 2026) -> variety Organized crime, motive Financial (named financially-motivated group; no ransom demand reported), country GB.\nVictim: Transport for London, the Greater London Authority's transport body (~28,000 employees -> 25001 to 50000). No NAICS on the issue; coded 485 (Transit and Ground Passenger Transportation), government Regional.\nTimeline: network targeted August 31 - September 3, 2024 -> incident 2024-08-31. dbir_year 2025 per the Nov 1 / Oct 31 window even though the issue is tagged Priority 2027 (updated victim count was disclosed March 2026). Discovery method not stated -> unknown.\nData: Oyster refund data incl. bank account numbers and sort codes (~5,000 customers initially) plus customer names, emails and home addresses. TfL later emailed 7M+ customers whose data sat in the accessed systems (BBC: up to 10M); the 7M is the dataset size, not confirmed theft -> Personal coded without amount, Bank amount 5,000; data_total omitted.\nAvailability: digital systems taken offline, online portals and Oyster photocard applications disrupted, staff password resets -> Interruption. Losses reported as GBP 29-39 million (not coded in impact).\nSources: Finnegan (issue), The Register (Mar 2026), BBC, saferhighways.co.uk, Help Net Security.",
+    "created": "2026-11-10T23:41:18Z",
+    "dbir_year": 2025,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "Intrusion into TfL internal systems (method not disclosed)"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Oyster refund and customer data accessed"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Systems taken offline; services disrupted"
+      }
+    ],
+    "github": "21125",
+    "master_id": "74158D7B-2219-4E57-9FA2-CE4116B1282C",
+    "modified": "2026-11-10T23:41:18Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.finnegan.com/en/insights/articles/the-transport-for-london-cyberattack-and-personal-data-breaches.html; https://www.theregister.com/2026/03/06/tfl_2024_breach_numbers/; https://www.bbc.com/news/articles/czx5yp9qy0do; https://www.saferhighways.co.uk/post/pair-admit-role-in-cyber-attack-that-cost-tfl-39m-and-disrupted-millions-of-journeys; https://www.helpnetsecurity.com/2026/06/23/transport-london-cyberattack-scattered-spider-members-plead-guilty/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Scattered Spider members broke into Transport for London's network between August 31 and September 3, 2024 and accessed Oyster refund data, including bank account numbers and sort codes, along with customer names and contact details. TfL first told about 5,000 customers but later emailed more than 7 million whose data was in the affected systems. Online services were disrupted and staff had to reset passwords in person. Two men pleaded guilty in 2026, and losses were reported at 29 to 39 million pounds.",
+  "timeline": {
+    "incident": {
+      "day": 31,
+      "month": 8,
+      "year": 2024
+    }
+  },
+  "victim": {
+    "country": [
+      "GB"
+    ],
+    "employee_count": "25001 to 50000",
+    "government": [
+      "Regional"
+    ],
+    "industry": "485",
+    "region": [
+      "150154"
+    ],
+    "victim_id": "Transport for London (TfL)"
+  }
+}

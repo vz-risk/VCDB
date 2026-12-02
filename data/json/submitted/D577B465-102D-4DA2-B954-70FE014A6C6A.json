@@ -1,0 +1,171 @@
+{
+  "action": {
+    "malware": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    },
+    "unknown": {
+      "result": [
+        "Infiltrate"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "Cl0p"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 322687,
+          "variety": "Personal"
+        },
+        {
+          "variety": "Bank"
+        },
+        {
+          "variety": "Payment"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 322687,
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "D577B465-102D-4DA2-B954-70FE014A6C6A",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "planglois925/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23215\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Malware-ext-ransomware-breach used as scaffold (issue tag Malware-ext-Ransomware-databreach). Cl0p claimed the attack on its leak site on May 9, 2025 and published the data. Check City's notice says it 'observed a network disruption event as a result of unauthorized access' on ~April 3, 2025, which supports the availability Interruption; encryption is not explicitly reported (Comparitech notes Cl0p often steals without encrypting) - Obscuration kept per the ransomware template, reviewer may wish to revisit. Entry vector not disclosed (no source ties it to the Cleo campaign) -> asset S - Unknown, first chain event unk.\nVictim: Check City Partnership, also known as CCI Financial, Inc., payday/installment/title lender operating ~60-70 stores (Utah, Nevada) plus online lending. Industry NAICS 52 -> coded 522291 (Consumer Lending). State UT assumed from store footprint (HQ not stated in sources). Employee count not published; 101 to 1000 estimated from store count.\nTimeline: files accessed/removed on or about March 21, 2025 -> incident 2025-03-21. Disruption observed ~April 3, 2025 -> discovery ~13 days, internal (victim observed the disruption) rather than the template's Actor disclosure. dbir_year 2026 per the Nov 1 / Oct 31 window (incident date is precise), even though the issue is tagged Priority 2027.\nData: names, addresses, SSNs, driver's licence/passport/state ID numbers, financial account numbers, credit/debit card numbers, DOB. 322,687 notified -> Personal amount and data_total. Bank and Payment coded without separate counts. Stored.\nActor: Cl0p -> Organized crime, Financial. Data published on leak site -> data_abuse Yes - Data ransomed. No explicit ransom demand reported, so no social/Extortion.\nSources: Cybernews (issue), Comparitech, PYMNTS.\nRecoded 2026-12-02: added action.unknown (result Infiltrate) as the initial action, since the entry method is not disclosed; matches the existing first event chain step (unk).",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-10T23:41:18Z",
+    "dbir_year": 2026,
+    "event_chain": [
+      {
+        "action": "unk",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "unk",
+        "summary": "System access (method not disclosed)"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Ransomware installed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data copied"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Network disruption"
+      }
+    ],
+    "github": "23215",
+    "master_id": "D577B465-102D-4DA2-B954-70FE014A6C6A",
+    "modified": "2026-12-02T16:10:00Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://cybernews.com/security/check-city-breach-320000-customers-ssn-bank-data/; https://www.comparitech.com/news/payday-loan-company-check-city-warns-322000-people-of-data-breach; https://www.pymnts.com/?p=3621973",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Payday and consumer lender Check City Partnership (CCI Financial) had files stolen from its network around March 21, 2025, and observed a network disruption caused by the unauthorized access on about April 3, 2025. The Cl0p ransomware gang claimed the attack and published the data on its leak site. Check City notified 322,687 people that names, SSNs, government ID numbers, financial account and card numbers, and dates of birth were taken.",
+  "timeline": {
+    "discovery": {
+      "unit": "Days",
+      "value": 13
+    },
+    "incident": {
+      "day": 21,
+      "month": 3,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "522291",
+    "region": [
+      "019021"
+    ],
+    "state": "UT",
+    "victim_id": "Check City Partnership (CCI Financial, Inc.)"
+  }
+}

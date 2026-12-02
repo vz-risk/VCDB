@@ -1,0 +1,189 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate",
+        "Lateral movement"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "malware": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Password dumper"
+      ],
+      "vector": [
+        "Software update"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "TeamPCP",
+        "ShinyHunters"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "U - Desktop or laptop"
+      },
+      {
+        "variety": "S - Code repository"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)",
+      "On-Premise Asset(s)"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Source code"
+        },
+        {
+          "variety": "Secrets"
+        },
+        {
+          "variety": "Credentials"
+        },
+        {
+          "amount": 3000000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Victim organization",
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation",
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "76EA241F-4DE2-479F-B278-80336C714A3C",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "planglois925/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23176\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nIssue tag Hacking-ext-unknown; sources give more detail so the template was extended. Per BleepingComputer (anonymous sources; Cisco did not comment): attackers used credentials stolen in the March 2026 Trivy supply-chain compromise (malicious Trivy GitHub Action / release distributing credential-stealing malware, attributed to TeamPCP) to breach Cisco's internal build/development environment, affecting dozens of devices including developer and lab workstations; multiple AWS keys were stolen and used across a few Cisco AWS accounts and 300+ GitHub repositories were cloned (AI Assistant, AI Defense, unreleased products; some repos allegedly belong to customers such as banks, BPOs and US government agencies). Coded malware Password dumper (credential stealer) via Software update vector, then hacking Use of stolen creds.\nShinyHunters separately posted extortion demands on March 31, 2026 (deadline April 3) claiming 3M+ Salesforce records with PII, GitHub repos and AWS buckets, combined from voice phishing (UNC6040), Salesforce Aura and AWS accounts; Cybernews believes it is the same incident. Coded social Extortion (target Unknown, asset P - Unknown). The Salesforce PII count (3M) is attacker-sourced and not confirmed. Multiple actors were reportedly involved -> both names listed under external.\nVictim: Cisco Systems, San Jose CA. Industry 511210 per the issue. ~86,000 employees -> 50001 to 100000.\nTimeline: Trivy compromise and breach in March 2026 -> incident 2026-03, dbir_year 2027. Discovery: Cisco CSIRT/EOC contained the breach but how it was found is not stated -> unknown.\nData: Source code, Secrets (unreleased products), Credentials (AWS keys), Personal 3,000,000 (claimed). data_victim Victim organization, Customer. Cloud: AWS and GitHub -> External Cloud Asset(s) plus on-prem workstations.\nConfidence Medium: Cisco has not issued an official statement; details are from anonymous sources and attacker claims.",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-11-10T23:41:18Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "usr",
+        "attribute": "ia",
+        "summary": "Trivy supply-chain credential stealer runs in dev environment"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "usr",
+        "attribute": "cp",
+        "summary": "Credentials and AWS keys stolen"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Use of stolen creds; GitHub repos cloned and data taken"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "ShinyHunters extortion demand"
+      }
+    ],
+    "github": "23176",
+    "master_id": "76EA241F-4DE2-479F-B278-80336C714A3C",
+    "modified": "2026-11-10T23:41:18Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://cybernews.com/security/hackers-blackmail-cisco-over-stolen-salesforce-data/; https://www.bleepingcomputer.com/news/security/cisco-source-code-stolen-in-trivy-linked-dev-environment-breach/; https://www.technadu.com/alleged-cisco-breach-linked-to-trivy-supply-chain-compromise-shinyhunters-claims-3-million-salesforce-records/624997/; https://www.cxtoday.com/crm/cisco-salesforce-data-breach-crm-records/",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "In March 2026 attackers used credentials stolen through the Trivy open-source supply-chain compromise to break into Cisco's internal development environment. They stole AWS keys and cloned more than 300 GitHub repositories, including source code for AI and unreleased products. ShinyHunters then posted extortion demands claiming over 3 million Salesforce records with personal data, GitHub repositories and AWS data. Cisco has not issued an official statement.",
+  "timeline": {
+    "incident": {
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "50001 to 100000",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "019021"
+    ],
+    "state": "CA",
+    "victim_id": "Cisco Systems"
+  }
+}

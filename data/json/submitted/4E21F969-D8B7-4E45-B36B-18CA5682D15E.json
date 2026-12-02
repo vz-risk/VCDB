@@ -1,0 +1,116 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "name": [
+        "breach3d"
+      ],
+      "variety": [
+        "Unaffiliated"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ],
+    "role": [
+      "IT"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "amount": 11700000,
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_victim": [
+        "Customer"
+      ],
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "4E21F969-D8B7-4E45-B36B-18CA5682D15E",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "planglois925/swidup",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23249\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nTemplate Hacking-ext-unknown used as scaffold. The entry method is not disclosed by the agency (investigation ongoing); one secondary threat-research page says a portal vulnerability was exploited but rates this as medium-confidence inference, so hacking variety kept Unknown. Vector Web application and asset S - Web application per template and because the data came from accounts on the ants.gouv.fr portal.\nVictim: Agence Nationale des Titres Securises (ANTS), rebranded France Titres, French national agency issuing ID cards, passports, driving licences and vehicle registrations. Issue NAICS 92 federal -> coded 921190, government Federal. Employee count not found in sources; approximate 101 to 1000 for a national agency of this size (estimate).\nTimeline: ANTS detected the incident on Wednesday April 15, 2026 (begin date unknown) -> incident 2026-04, dbir_year 2027. Agency detected it before the actor's forum post (April 16) -> discovery internal, variety Unknown.\nActor: 'breach3d' (also ExtaseHunters) offered 18-19M records for sale on a forum; a 15-year-old believed to be behind the alias was detained by French authorities -> variety Unaffiliated, motive Financial. Nationality not stated -> country Unknown.\nData: France Titres says 11.7M individual and professional accounts potentially involved: login IDs, civil title, names, emails, DOB, account IDs, and for some postal address, place of birth, phone. Attachments and biometrics not included. Coded Personal 11,700,000 (actor claims up to 19M). Stored.\nConfidence Medium: entry vector unknown.\nSources: TechRadar (issue), TechCrunch, The Register, Gigazine, Engadget, vpncentral, aviatrix.ai.",
+    "created": "2026-11-10T23:41:18Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Account data stolen from ants.gouv.fr portal (method not disclosed)"
+      }
+    ],
+    "github": "23249",
+    "master_id": "4E21F969-D8B7-4E45-B36B-18CA5682D15E",
+    "modified": "2026-11-10T23:41:18Z",
+    "sub_source": "vcdb"
+  },
+  "reference": "https://www.techradar.com/pro/security/french-government-agency-admits-data-breach-as-hacker-alleges-up-to-19-million-sensitive-records-stolen-breach-may-have-exposed-data-from-individual-and-professional-accounts; https://techcrunch.com/2026/04/22/france-confirms-data-breach-at-government-agency-that-manages-citizens-ids/; https://www.theregister.com/2026/04/22/frances_secure_id_agency_probes/; https://gigazine.net/gsc_news/en/20260425-france-government-cyber-attack/; https://www.engadget.com/2190489/the-french-governments-internal-messaging-service-was-compromised-by-a-security-breach/; https://vpncentral.com/?p=249120; https://aviatrix.ai/threat-research-center/15-year-old-detained-over-french-govt-agency-data-breach-2026",
+  "schema_name": "vcdb",
+  "schema_version": "1.4.0",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "France's national secure-documents agency ANTS (France Titres) detected a breach of its ants.gouv.fr portal on April 15, 2026. A threat actor using the alias breach3d offered 18 to 19 million records for sale, and the agency later said 11.7 million individual and professional accounts were potentially involved. Exposed data included login IDs, names, emails, dates of birth and, for some accounts, postal addresses, places of birth and phone numbers. A 15-year-old suspected of being behind the alias was detained.",
+  "timeline": {
+    "incident": {
+      "month": 4,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "FR"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "Federal"
+    ],
+    "industry": "921190",
+    "region": [
+      "150155"
+    ],
+    "victim_id": "Agence Nationale des Titres Securises (ANTS) / France Titres"
+  }
+}
