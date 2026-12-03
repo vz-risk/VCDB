@@ -47,6 +47,9 @@
         "TeamPCP",
         "ShinyHunters"
       ],
+      "region": [
+        "000000"
+      ],
       "variety": [
         "Organized crime"
       ]
@@ -55,9 +58,6 @@
   "asset": {
     "assets": [
       {
-        "variety": "U - Desktop or laptop"
-      },
-      {
         "variety": "S - Code repository"
       },
       {
@@ -65,6 +65,9 @@
       },
       {
         "variety": "P - Unknown"
+      },
+      {
+        "variety": "U - Desktop or laptop"
       }
     ],
     "cloud": [
@@ -93,6 +96,7 @@
         }
       ],
       "data_disclosure": "Yes",
+      "data_total": 3000000,
       "data_victim": [
         "Victim organization",
         "Customer"
@@ -116,7 +120,7 @@
   "plus": {
     "analysis_status": "Reviewed",
     "analyst": "planglois925/swidup",
-    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23176\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nIssue tag Hacking-ext-unknown; sources give more detail so the template was extended. Per BleepingComputer (anonymous sources; Cisco did not comment): attackers used credentials stolen in the March 2026 Trivy supply-chain compromise (malicious Trivy GitHub Action / release distributing credential-stealing malware, attributed to TeamPCP) to breach Cisco's internal build/development environment, affecting dozens of devices including developer and lab workstations; multiple AWS keys were stolen and used across a few Cisco AWS accounts and 300+ GitHub repositories were cloned (AI Assistant, AI Defense, unreleased products; some repos allegedly belong to customers such as banks, BPOs and US government agencies). Coded malware Password dumper (credential stealer) via Software update vector, then hacking Use of stolen creds.\nShinyHunters separately posted extortion demands on March 31, 2026 (deadline April 3) claiming 3M+ Salesforce records with PII, GitHub repos and AWS buckets, combined from voice phishing (UNC6040), Salesforce Aura and AWS accounts; Cybernews believes it is the same incident. Coded social Extortion (target Unknown, asset P - Unknown). The Salesforce PII count (3M) is attacker-sourced and not confirmed. Multiple actors were reportedly involved -> both names listed under external.\nVictim: Cisco Systems, San Jose CA. Industry 511210 per the issue. ~86,000 employees -> 50001 to 100000.\nTimeline: Trivy compromise and breach in March 2026 -> incident 2026-03, dbir_year 2027. Discovery: Cisco CSIRT/EOC contained the breach but how it was found is not stated -> unknown.\nData: Source code, Secrets (unreleased products), Credentials (AWS keys), Personal 3,000,000 (claimed). data_victim Victim organization, Customer. Cloud: AWS and GitHub -> External Cloud Asset(s) plus on-prem workstations.\nConfidence Medium: Cisco has not issued an official statement; details are from anonymous sources and attacker claims.",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23176\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nIssue tag Hacking-ext-unknown; sources give more detail so the template was extended. Per BleepingComputer (anonymous sources; Cisco did not comment): attackers used credentials stolen in the March 2026 Trivy supply-chain compromise (malicious Trivy GitHub Action / release distributing credential-stealing malware, attributed to TeamPCP) to breach Cisco's internal build/development environment, affecting dozens of devices including developer and lab workstations; multiple AWS keys were stolen and used across a few Cisco AWS accounts and 300+ GitHub repositories were cloned (AI Assistant, AI Defense, unreleased products; some repos allegedly belong to customers such as banks, BPOs and US government agencies). Coded malware Password dumper (credential stealer) via Software update vector, then hacking Use of stolen creds.\nShinyHunters separately posted extortion demands on March 31, 2026 (deadline April 3) claiming 3M+ Salesforce records with PII, GitHub repos and AWS buckets, combined from voice phishing (UNC6040), Salesforce Aura and AWS accounts; Cybernews believes it is the same incident. Coded social Extortion (target Unknown, asset P - Unknown). The Salesforce PII count (3M) is attacker-sourced and not confirmed. Multiple actors were reportedly involved -> both names listed under external.\nVictim: Cisco Systems, San Jose CA. Industry 511210 per the issue. ~86,000 employees -> 50001 to 100000.\nTimeline: Trivy compromise and breach in March 2026 -> incident 2026-03, dbir_year 2027. Discovery: Cisco CSIRT/EOC contained the breach but how it was found is not stated -> unknown.\nData: Source code, Secrets (unreleased products), Credentials (AWS keys), Personal 3,000,000 (claimed). data_victim Victim organization, Customer. Cloud: AWS and GitHub -> External Cloud Asset(s) plus on-prem workstations.\nConfidence Medium: Cisco has not issued an official statement; details are from anonymous sources and attacker claims.",
     "attribute": {
       "confidentiality": {
         "data_abuse": "Yes - Data ransomed"
@@ -157,7 +161,7 @@
     "github": "23176",
     "master_id": "76EA241F-4DE2-479F-B278-80336C714A3C",
     "modified": "2026-11-10T23:41:18Z",
-    "sub_source": "vcdb"
+    "sub_source": "priority"
   },
   "reference": "https://cybernews.com/security/hackers-blackmail-cisco-over-stolen-salesforce-data/; https://www.bleepingcomputer.com/news/security/cisco-source-code-stolen-in-trivy-linked-dev-environment-breach/; https://www.technadu.com/alleged-cisco-breach-linked-to-trivy-supply-chain-compromise-shinyhunters-claims-3-million-salesforce-records/624997/; https://www.cxtoday.com/crm/cisco-salesforce-data-breach-crm-records/",
   "schema_name": "vcdb",

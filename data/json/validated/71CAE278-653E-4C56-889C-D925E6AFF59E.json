@@ -36,6 +36,9 @@
       "name": [
         "ShinyHunters"
       ],
+      "region": [
+        "000000"
+      ],
       "variety": [
         "Organized crime"
       ]
@@ -44,10 +47,10 @@
   "asset": {
     "assets": [
       {
-        "variety": "P - Unknown"
+        "variety": "S - Web application"
       },
       {
-        "variety": "S - Web application"
+        "variety": "P - Unknown"
       }
     ],
     "cloud": [
@@ -95,7 +98,7 @@
   "plus": {
     "analysis_status": "Reviewed",
     "analyst": "planglois925/swidup",
-    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23306\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nIssue tags Malware-ext-Ransomware-databreach / Ransomeware-N&S. DEVIATION from the ransomware template: GovInfoSecurity reports the incident involved no malware or operating-system impairment, and no source reports encryption or outage; ShinyHunters is a data-theft extortion group. Coded instead as pretexting (vishing) -> use of stolen creds -> data theft -> extortion. GovInfoSecurity, Healthcare Dive and HLTH say ShinyHunters used social engineering including phone calls to compromise credentials; Health-ISAC describes the group's MO of vishing to reset passwords/MFA and then using SSO to reach cloud apps. Target role not stated -> target Unknown, asset P - Unknown. Hacking vector Web application (SSO/cloud app access per the group's documented MO).\nVictim: DentaQuest LLC, Wellesley MA, dental/vision benefits administrator owned by Sun Life. Industry 621210 per the issue (a TPA NAICS such as 524292 may fit better). Employee count not published; ~1001 to 10000 estimated for this large Sun Life subsidiary (approximate).\nTimeline: unauthorized access May 17-20, 2026; discovered May 20 -> discovery 3 days; dbir_year 2027. How it was discovered is not stated -> discovery unknown. ShinyHunters demanded payment, DentaQuest did not pay, and the group leaked ~234GB around May 30 -> social Extortion, data_abuse Yes - Data ransomed.\nData: names, addresses, SSNs, member/Medicaid/Medicare IDs, government IDs, dental/vision health information (provider, diagnosis, treatment, billing). Reported to HHS as ~15 million individuals (independent estimate up to 23.4M; ShinyHunters claimed 2.6M). Coded 15,000,000. Encryption not stated -> Stored. Cloud vs on-prem not stated -> Unknown.\nSources: BankInfoSecurity (issue), HIPAA Journal, SC Media, BleepingComputer, SecurityWeek, Security Affairs, CA AG notice, GovInfoSecurity, Paubox, Healthcare Dive, HLTH, eSecurity Planet, Health-ISAC alert via HIPAA Journal.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23306\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nIssue tags Malware-ext-Ransomware-databreach / Ransomeware-N&S. DEVIATION from the ransomware template: GovInfoSecurity reports the incident involved no malware or operating-system impairment, and no source reports encryption or outage; ShinyHunters is a data-theft extortion group. Coded instead as pretexting (vishing) -> use of stolen creds -> data theft -> extortion. GovInfoSecurity, Healthcare Dive and HLTH say ShinyHunters used social engineering including phone calls to compromise credentials; Health-ISAC describes the group's MO of vishing to reset passwords/MFA and then using SSO to reach cloud apps. Target role not stated -> target Unknown, asset P - Unknown. Hacking vector Web application (SSO/cloud app access per the group's documented MO).\nVictim: DentaQuest LLC, Wellesley MA, dental/vision benefits administrator owned by Sun Life. Industry 621210 per the issue (a TPA NAICS such as 524292 may fit better). Employee count not published; ~1001 to 10000 estimated for this large Sun Life subsidiary (approximate).\nTimeline: unauthorized access May 17-20, 2026; discovered May 20 -> discovery 3 days; dbir_year 2027. How it was discovered is not stated -> discovery unknown. ShinyHunters demanded payment, DentaQuest did not pay, and the group leaked ~234GB around May 30 -> social Extortion, data_abuse Yes - Data ransomed.\nData: names, addresses, SSNs, member/Medicaid/Medicare IDs, government IDs, dental/vision health information (provider, diagnosis, treatment, billing). Reported to HHS as ~15 million individuals (independent estimate up to 23.4M; ShinyHunters claimed 2.6M). Coded 15,000,000. Encryption not stated -> Stored. Cloud vs on-prem not stated -> Unknown.\nSources: BankInfoSecurity (issue), HIPAA Journal, SC Media, BleepingComputer, SecurityWeek, Security Affairs, CA AG notice, GovInfoSecurity, Paubox, Healthcare Dive, HLTH, eSecurity Planet, Health-ISAC alert via HIPAA Journal.\nCredentials added to attribute.confidentiality.data on 2026-11-19 per analyst rule: Hacking 'Use of stolen creds' requires Credentials as a compromised data variety (amount unknown).",
     "attribute": {
       "confidentiality": {
         "data_abuse": "Yes - Data ransomed"
@@ -136,7 +139,7 @@
     "github": "23306",
     "master_id": "71CAE278-653E-4C56-889C-D925E6AFF59E",
     "modified": "2026-11-19T22:00:00Z",
-    "sub_source": "vcdb"
+    "sub_source": "priority"
   },
   "reference": "https://www.bankinfosecurity.com/shinyhunters-leaks-234gb-dentaquest-data-trove-a-31883; https://www.hipaajournal.com/dentaquest-data-breach/; https://www.scworld.com/brief/dentaquest-data-breach-exposes-sensitive-information-of-2-6-million-accounts; https://www.bleepingcomputer.com/news/security/dentaquest-data-breach-exposed-info-of-26-million-accounts/; https://www.securityweek.com/hackers-leak-dentaquest-information-impacting-2-6-million/; https://crosstimbersinc.org/news-and-events/2-6-million-data-breach/; https://research.checkpoint.com/2026/8th-june-threat-intelligence-report/; https://securityaffairs.com/193274/data-breach/dentaquest-breach-shinyhunters-publish-data-impacting-2-6m-people.html; https://www.securityweek.com/dentaquest-data-breach-potentially-impacts-over-23-million-people/; https://oag.ca.gov/ecrime/databreach/reports/sb24-626583; https://www.hipaajournal.com/health-isac-warning-shinyhunters-healthcare/; https://www.govinfosecurity.com/dentaquest-data-theft-hack-affects-15m-patients-a-32390; https://www.paubox.com/blog/dentaquest-notifies-15-million-after-shinyhunters-leaks-stolen-data; https://www.healthcaredive.com/news/Dental-benefits-administrator-discloses-breach/827533/; https://hlth.com/insights/news/dentaquest-data-breach-affects-more-than-15-million-people; https://www.esecurityplanet.com/cybersecurity/news-dentaquest-data-breach-15-million/; https://www.hipaajournal.com/july-2026-healthcare-data-breach-report/",
   "schema_name": "vcdb",

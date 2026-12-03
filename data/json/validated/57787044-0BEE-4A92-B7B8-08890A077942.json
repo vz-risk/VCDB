@@ -6,7 +6,8 @@
         "Exfiltrate"
       ],
       "variety": [
-        "Other"
+        "Other",
+        "Exploit vuln"
       ],
       "vector": [
         "Web application"
@@ -37,6 +38,9 @@
       "name": [
         "ShinyHunters"
       ],
+      "region": [
+        "000000"
+      ],
       "variety": [
         "Organized crime"
       ]
@@ -44,6 +48,9 @@
   },
   "asset": {
     "assets": [
+      {
+        "variety": "P - End-user or employee"
+      },
       {
         "variety": "P - End-user"
       },
@@ -70,6 +77,7 @@
         }
       ],
       "data_disclosure": "Yes",
+      "data_total": 4851517,
       "data_victim": [
         "Customer",
         "Employee"
@@ -96,7 +104,7 @@
   "plus": {
     "analysis_status": "Reviewed",
     "analyst": "planglois925/swidup",
-    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23279\nEncoded by AI — encode-veris-incident skill version 20260801T010623Z\nIssue tags Hacking-ext-unknown and Malware-ext-Ransomware-databreach. DEVIATION: no source reports malware, encryption or outage, so no malware/availability coded. Per BleepingComputer and tech-insider.org (largely ShinyHunters' account, not confirmed by Charter): on April 1, 2026 a caller posing as internal IT support talked a Charter employee into approving access to their Microsoft Entra account; the attackers pivoted into Charter's Salesforce environment and had the employee approve a fake app disguised as Salesforce Data Loader via the OAuth consent screen, then exported customer records. Coded social Pretexting (vector Phone, target End-user) and hacking variety Other (malicious connected-app OAuth consent; 'Abuse of functionality' would force the Exploit vuln parent, which does not apply) via Web application. Attacker-sourced, not victim-confirmed.\nExtortion: ShinyHunters threatened to leak data unless paid (deadline May 27); Charter did not pay and data was published -> social Extortion, data_abuse Yes - Data ransomed.\nVictim: Charter Communications (Spectrum), Stamford CT. Industry 517121 per the issue (517111 Wired Telecommunications Carriers may fit better). ~94,000 employees -> 50001 to 100000.\nData: names, emails, physical addresses, phones, device/plan info, support-ticket contents; ShinyHunters also claims some CPNI (Charter denies sensitive PI/CPNI). Counts conflict: HIBP 4,851,517 email addresses (coded as Personal amount), Cybernews >=13M, ShinyHunters 40-42M (padded with duplicates). Employee records also reported (~27k-85k) -> data_victim includes Employee. data_total omitted.\nTimeline: initial vishing April 1, 2026 -> dbir_year 2027. Charter confirmed after the extortion threat (~May 23-26) -> discovery external Actor disclosure.\nCloud: Salesforce and Entra -> External Cloud Asset(s).\nSources: BleepingComputer (issue), TechRepublic, GovTech, SafeState, SC Media, TechRadar, tech-insider.org.",
+    "analyst_notes": "Closes https://github.com/vz-risk/VCDB/issues/23279\nEncoded by AI \u2014 encode-veris-incident skill version 20260801T010623Z\nIssue tags Hacking-ext-unknown and Malware-ext-Ransomware-databreach. DEVIATION: no source reports malware, encryption or outage, so no malware/availability coded. Per BleepingComputer and tech-insider.org (largely ShinyHunters' account, not confirmed by Charter): on April 1, 2026 a caller posing as internal IT support talked a Charter employee into approving access to their Microsoft Entra account; the attackers pivoted into Charter's Salesforce environment and had the employee approve a fake app disguised as Salesforce Data Loader via the OAuth consent screen, then exported customer records. Coded social Pretexting (vector Phone, target End-user) and hacking variety Other (malicious connected-app OAuth consent; 'Abuse of functionality' would force the Exploit vuln parent, which does not apply) via Web application. Attacker-sourced, not victim-confirmed.\nExtortion: ShinyHunters threatened to leak data unless paid (deadline May 27); Charter did not pay and data was published -> social Extortion, data_abuse Yes - Data ransomed.\nVictim: Charter Communications (Spectrum), Stamford CT. Industry 517121 per the issue (517111 Wired Telecommunications Carriers may fit better). ~94,000 employees -> 50001 to 100000.\nData: names, emails, physical addresses, phones, device/plan info, support-ticket contents; ShinyHunters also claims some CPNI (Charter denies sensitive PI/CPNI). Counts conflict: HIBP 4,851,517 email addresses (coded as Personal amount), Cybernews >=13M, ShinyHunters 40-42M (padded with duplicates). Employee records also reported (~27k-85k) -> data_victim includes Employee. data_total omitted.\nTimeline: initial vishing April 1, 2026 -> dbir_year 2027. Charter confirmed after the extortion threat (~May 23-26) -> discovery external Actor disclosure.\nCloud: Salesforce and Entra -> External Cloud Asset(s).\nSources: BleepingComputer (issue), TechRepublic, GovTech, SafeState, SC Media, TechRadar, tech-insider.org.",
     "attribute": {
       "confidentiality": {
         "data_abuse": "Yes - Data ransomed"
@@ -137,7 +145,7 @@
     "github": "23279",
     "master_id": "57787044-0BEE-4A92-B7B8-08890A077942",
     "modified": "2026-11-10T23:41:18Z",
-    "sub_source": "vcdb"
+    "sub_source": "priority"
   },
   "reference": "https://www.bleepingcomputer.com/news/security/charter-confirms-data-breach-after-shinyhunters-extortion-threat/; https://www.techrepublic.com/article/news-charter-shinyhunters-cyber-incident/; https://www.govtech.com/security/data-breach-at-internet-service-provider-exposes-records; https://www.safestate.com/post/charter-communications-data-breach-exposes-42-million-records; https://www.scworld.com/brief/shinyhunters-extorts-charter-communications-after-data-breach; https://www.techradar.com/pro/security/charter-communications-confirms-data-breach-shinyhunters-blamed-after-threat-to-leak-user-info-online; https://tech-insider.org/charter-spectrum-data-breach-2026/",
   "schema_name": "vcdb",
