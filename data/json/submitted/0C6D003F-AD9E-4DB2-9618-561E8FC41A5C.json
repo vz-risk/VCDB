@@ -1,0 +1,119 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Other"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Security researcher"
+      ]
+    }
+  },
+  "incident_id": "29DB7ABE-755F-6713-5345-FFB901121B29",
+  "notes": "Stolen Klue OAuth tokens let the \"Icarus\" actors pull Salesforce CRM data from several Klue customers; Salesforce disabled the Klue Battlecards integration. Month not in the issue text.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "23390",
+    "master_id": "0C6D003F-AD9E-4DB2-9618-561E8FC41A5C",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 111
+  },
+  "reference": "https://www.bleepingcomputer.com/news/security/klue-oauth-breach-linked-to-icarus-salesforce-data-theft-attacks/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"Klue, a market intelligence platform, suffered a confirmed OAuth breach enabling threat actors to steal Salesforce CRM data from multiple customer organizations; the incident is verified by security firms ReliaQuest and Huntress, and Salesforce disabled the Klue Battlecards integration in response.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "CA"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "513210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Unnamed Klue customer organizations (Salesforce tenants); 000"
+      ]
+    },
+    "victim_id": "Klue"
+  }
+}

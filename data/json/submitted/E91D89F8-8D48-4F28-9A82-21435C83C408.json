@@ -1,0 +1,116 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Backup"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Bank"
+        },
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "2749291E-ACA3-6523-B3B0-4F110AA31B57",
+  "notes": "Two intrusions: Oct 16 via a stolen employee VPN account, Oct 21 via an Ahsay backup vulnerability (CVE-2026-105133/105134). At least 10 clients notified. Pipeline summary says 2024 but CVEs and reporting are 2026.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Hacking results in data loss"
+      }
+    ],
+    "github": "24668",
+    "master_id": "E91D89F8-8D48-4F28-9A82-21435C83C408",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 86
+  },
+  "reference": "https://www.thelec.net/news/articleView.html?idxno=14918; https://www.thelec.net/news/articleView.html?idxno=15154",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"Douzone Bizon, a major South Korean enterprise software provider serving over 150,000 corporate customers, disclosed two separate cyberattacks in October 2024. The first incident on October 16 involved an attacker using a stolen employee VPN account to access a development server for the company's Smart A10 accounting software, potentially exposing customer personal information including names, resident registration numbers, bank account numbers, addresses, phone numbers, and email addresses. The second incident on October 21 was discovered in APO Backup, the company's backup service, where suspicious activity and a vulnerability in Ahsay backup software (CVE-2026-105133 and CVE-2026-105134) allowed encrypted backup data to be transferred externally. The South Korean government classified both breaches as serious cybersecurity incidents and established a joint public-private investigation team to determine the full extent of damage and affected customers.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 16,
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "KR"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 10,
+      "victim_id": [
+        "Unnamed client organizations; 000"
+      ]
+    },
+    "victim_id": "Douzone Bizon"
+  }
+}

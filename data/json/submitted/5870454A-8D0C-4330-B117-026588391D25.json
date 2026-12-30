@@ -1,0 +1,179 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Code repository"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "API key"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Security researcher"
+      ]
+    }
+  },
+  "incident_id": "7ED1F3F9-3948-FF12-8D31-8280B8DBF084",
+  "notes": "Issues #23174 and #24173 merged into one row (same March 2026 TeamPCP compromise via Trivy). Malicious package carried the SANDCLOCK infostealer; consider adding Malware beyond the template. Secondary amount uses the 2,500+ orgs figure. The Oct 21 2026 LiteLLM v1.107.0 compromise in #23174 comments is a separate incident and should get its own issue.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Hacking results in data loss"
+      }
+    ],
+    "github": "23174, 24173",
+    "master_id": "5870454A-8D0C-4330-B117-026588391D25",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 25
+  },
+  "reference": "https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/; https://www.mercor.com/; https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/; https://techcrunch.com/2026/03/26/delve-did-the-security-compliance-on-litellm-an-ai-project-hit-by-malware/; https://techcrunch.com/2026/03/30/popular-ai-gateway-startup-litellm-ditches-controversial-startup-delve/; https://cybersecuritynews.com/mercor-ai-data-breach/; https://fortune.com/2026/04/02/mercor-ai-startup-security-incident-10-billion/; https://www.cybersecurity-insiders.com/data-breach-makes-ai-startup-loose-business-contract-with-meta/; https://securityboulevard.com/2026/06/mercors-4tb-data-heist-when-a-poisoned-ai-library-exposed-openai-and-metas-training-pipeline/; https://allaboutcookies.org/mercor-ai-data-breach-litellm-hack; https://www.staffingindustry.com/news/global-daily-news/mercor-ups-cybersecurity-after-data-breach-investigation; https://oag.ca.gov/ecrime/databreach/reports/sb24-625431; https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines; https://arstechnica.com/security/2026/08/terabytes-of-credentials-leaked-in-massive-supply-chain-attack/; https://www.infostealers.com/article/largest-ai-supply-chain-breach-of-2026-litellm-hack-impacts-thousands-of-global-enterprises-claim-your-ethical-disclosure/; https://hackread.com/litellm-breach-2500-companies-434k-ci-cd-pipelines/; https://www.resecurity.com/blog/article/the-litellm-supply-chain-attack-teampcp-sandclock-cicd-credential-harvesting-campaign-via-a-backdoored-trivy-github-action; https://blog.gitguardian.com/inside-the-litellm-hack/; https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/; https://www.infostealers.com/article/from-ci-pipeline-to-ransomware-breaches-6-high-profile-breaches-in-the-litellm-trivy-attack/; https://securityaffairs.com/197377/hacking/litellm-supply-chain-attack-technology-banking-and-healthcare-the-most-affected.html; https://www.techradar.com/pro/security/massive-supply-chain-attack-sees-terabytes-of-data-belonging-to-some-of-the-worlds-biggest-and-most-sensitive-organizations-leaked-online; https://www.pymnts.com/news/investment-tracker/2026/nvidia-weighs-investment-in-round-valuing-mercor-at-20-billion/; https://techcrunch.com/2026/10/21/the-internet-is-having-a-very-bad-cybersecurity-day/; https://thehackernews.com/2026/10/litellm-suspects-github-token-leak-in.html; https://www.ox.security/blog/litellm-1-107-0-compromised-with-a-rat-infostealer/; https://www.rescana.com/post/litellm-1-107-0-supply-chain-compromise-october-2026; https://exposure.cloudsek.com/ai-supply-chain-incident; https://www.securityweek.com/over-2500-organizations-impacted-by-litellm-supply-chain-attack/; https://thehackernews.com/2026/08/malicious-litellm-releases-tied-to.html",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"[Mercor]( a popular AI recruiting startup, has confirmed a security incident linked to a supply chain attack involving the open source project LiteLLM.\n\nThe AI startup told TechCrunch on Tuesday that it was \u201cone of thousands of companies\u201d affected by a recent compromise of LiteLLM\u2019s project, which was linked to a hacking group called TeamPCP. Confirmation of the incident comes as extortion hacking group Lapsus$ claimed it had targeted Mercor and gained access to its data.\n\nIt\u2019s not immediately clear how the Lapsus$ gang obtained the stolen data from Mercor as part of TeamPCP\u2019s cyberattack.\n\nFounded in 2023, Mercor works with companies, including OpenAI and Anthropic, to train AI models by contracting specialized domain experts such as scientists, doctors, and lawyers from markets, including India. The startup says it facilitates more than $2 million in daily payouts and was [valued at $10 billion]( following a $350 million Series C round led by Felicis Ventures in October 2025.\n\nEarlier, Lapsus$ claimed responsibility for the apparent data breach on its leak site and shared a sample of data allegedly taken from Mercor, which TechCrunch reviewed. The sample included material referencing Slack data and what appeared to be ticketing data, as well as two videos purportedly showing conversations between Mercor\u2019s AI systems and contractors on its platform.\n\nThe compromise of LiteLLM [originally surfaced]( last week after malicious code was discovered in a package associated with t",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 24,
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 2500,
+      "victim_id": [
+        "Mercor; 54",
+        "Nvidia; 334413",
+        "Amazon Web Services; 518210",
+        "Samsung Electronics; 334413",
+        "Salesforce; 513210",
+        "Cisco; 3341",
+        "F. Hoffmann-La Roche; 325412",
+        "ServiceNow; 513210",
+        "Siemens; 333",
+        "S&P Global; 523",
+        "Airbus US Space & Defense; 336414",
+        "John Deere; 333111",
+        "Regeneron Pharmaceuticals; 325414",
+        "London Stock Exchange Group; 523210",
+        "Thomson Reuters; 519",
+        "FedEx; 492110",
+        "Munich Re; 524130",
+        "MediaTek; 334413",
+        "Volkswagen; 336111",
+        "Deloitte; 541211",
+        "The Kroger Co.; 445110",
+        "Siemens Energy; 333611",
+        "Thales Group; 334511",
+        "X Corp; 516210",
+        "Zscaler; 513210",
+        "Epic Games; 513210",
+        "Orange; 517111",
+        "HP Inc.; 334111",
+        "Philips; 334510",
+        "Fortum; 221112",
+        "Vodafone; 517112",
+        "Carl Zeiss; 333314",
+        "Deutsche Bahn; 482111",
+        "NGINX; 513210",
+        "BT Group; 517111",
+        "Liebherr; 333120",
+        "Krungthai Bank; 522110",
+        "Roku; 334310",
+        "Accenture Federal Services; 541512",
+        "Checkmarx; 513210",
+        "Guesty; 513210",
+        "European Commission; 928120",
+        "Telnyx; 517810",
+        "1inch; 523150",
+        "Microsoft; 513210",
+        "IBM; 541512",
+        "PayPal; 522320",
+        "Bosch; 336390",
+        "Elevance Health; 524114",
+        "84.51; 541910",
+        "Adeo; 444110",
+        "Karcher; 333310",
+        "Draeger; 339112",
+        "ID.me; 541519"
+      ]
+    },
+    "state": "CA",
+    "victim_id": "LiteLLM (BerriAI)"
+  }
+}

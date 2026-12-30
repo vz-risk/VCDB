@@ -1,0 +1,124 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    },
+    "malware": {
+      "variety": [
+        "Capture stored data"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Code repository"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Security researcher"
+      ]
+    }
+  },
+  "incident_id": "BC98A8DF-8500-491F-7132-3261ED155038",
+  "notes": "Megalodon pushed 5,718 malicious workflow commits to 5,561 GitHub repos on May 18 2026; Tiledesk then published poisoned npm packages. No single breached provider, so Tiledesk is used as the named primary. Needs your call.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Hacking results in data loss"
+      }
+    ],
+    "github": "23277",
+    "master_id": "611CB50B-F465-42E7-B151-014BD3845CDB",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 107
+  },
+  "reference": "https://www.securityweek.com/over-5500-github-repositories-infected-in-megalodon-supply-chain-attack/; https://safedep.io/megalodon-mass-github-repo-backdooring-ci-workflows/#full-list-of-compromised-github-repositories",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"More than 5,500 GitHub repositories were infected with malware in a supply chain attack that relies on automated commits, security researchers warn. The campaign, dubbed Megalodon, relies on GitHub Actions workflows containing a payload designed to steal credentials, keys, tokens, and other secrets. The workflows, SafeDep says, were injected through over 5,700 malicious commits pushed to the impacted repositories within a six-hour window, on May 18. According to the cybersecurity firm, the attackers deployed two payloads as part of the attack. One was designed to add a new workflow that would be triggered on every push and pull request, and another that replaced existing workflows with specific triggers, creating dormant backdoors. On infected machines, the malware would exfiltrate all CI environment variables, AWS credentials, GCP access tokens, Azure credentials, SSH private keys, Docker and Kubernetes configurations, API keys, database connection strings, GitHub Actions tokens, GitLab CI/CD tokens, and dozens of other types of secrets.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 18,
+      "month": 5,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "IT"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 5561,
+      "victim_id": [
+        "GitHub repository owners hit by Megalodon (5",
+        "561 repos); 000"
+      ]
+    },
+    "victim_id": "Tiledesk"
+  }
+}

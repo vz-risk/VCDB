@@ -1,0 +1,113 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Desktop sharing software"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "F461A9A1-D064-FF96-832D-D178FC3C6E98",
+  "notes": "Not clearly a partner breach: a compromised account on RFS Citrix remote access in mid-Jun 2026. Nova ransomware gang claimed 200GB; ransomware was not deployed.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "23519",
+    "master_id": "4C39BCDF-8DC9-45B9-8F4B-6C7182508175",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 116
+  },
+  "reference": "https://ia.acs.org.au/article/2026/nsw-rural-fire-service-admits-security-incident.html",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"The NSW Rural Fire Service suffered a cybersecurity incident in mid-June 2026 when a threat actor gained unauthorized access to its information and communications technology systems via a compromised account on Citrix remote access infrastructure. A Russian-speaking ransomware gang called Nova claimed to have exfiltrated over 200GB of data, though the RFS stated no sensitive personal information was obtained and most files were historical (dating to the early 2010s, including emergency response project files and topographic maps). The attacker was unable to successfully deploy ransomware for extortion. The RFS has implemented password resets and access restrictions as remediation and is working with cybersecurity experts to investigate the incident.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "month": 6,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "AU"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "Regional"
+    ],
+    "industry": "922160",
+    "state": "NSW",
+    "victim_id": "NSW Rural Fire Service"
+  }
+}

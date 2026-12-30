@@ -1,0 +1,143 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      },
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Low",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "18D2E238-4088-136B-D85A-C316B61649CE",
+  "notes": "D1R claimed it got Bosch engineering files via a Synopsys registration-form vulnerability and threatened to leak in 11 days. Neither company confirmed. Tag said Ransomware; no encryption reported.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Vulnerability exploited"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data  stolen"
+      }
+    ],
+    "github": "23745",
+    "master_id": "B383893A-2E91-407A-835D-00164D4B85A2",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 133
+  },
+  "reference": "https://cybernews.com/security/bosch-synopsys-data-breach-claim/",
+  "schema_version": "1.4.2",
+  "security_incident": "Suspected",
+  "source_id": "vcdb",
+  "summary": "\"The D1R ransomware gang claimed to have compromised Bosch by breaching Synopsys, a US-based software provider for semiconductor and electronic design automation. The attackers published sample files including Controller Area Network (CAN) communication protocol documentation and VHDL hardware design files, threatening to leak the full dataset within 11 days. The attackers stated they obtained the data through a vulnerability in Synopsys's registration form, also claiming to have exfiltrated a database of 40,000 Synopsys corporate clients including Bosch. Neither Bosch nor Synopsys had confirmed the breach at the time of reporting.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Robert Bosch; 336320"
+      ]
+    },
+    "victim_id": "Synopsys"
+  }
+}

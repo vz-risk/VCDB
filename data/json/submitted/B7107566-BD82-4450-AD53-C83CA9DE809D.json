@@ -1,0 +1,131 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "social": {
+      "target": [
+        "End-user or employee"
+      ],
+      "variety": [
+        "Pretexting"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - End-user"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "F4974146-0D41-BCE3-82B4-C48212ED6464",
+  "notes": "Not clearly a partner breach: Xuanye impersonated a trusted contact to get an employee's login, then used it on third-party platforms (Oct 6 2026). Snowflake claim not confirmed.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "24442",
+    "master_id": "B7107566-BD82-4450-AD53-C83CA9DE809D",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 154
+  },
+  "reference": "https://www.insurancebusinessmag.com/us/news/cyber/handm-investigates-hacking-claims-as-retail-cyber-risks-spread-593133.aspx",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"ASOS confirmed a cyberattack on October 6, 2026, when attackers impersonated a trusted contact to obtain an employee's login credentials via social engineering. The compromised credentials were used to access third-party platforms containing customer names, contact details, and account-related information. The hacking group calling itself Xuanye claimed responsibility and alleged access to the company's Snowflake cloud environment, though the broader claims about Snowflake have not been independently established. Payment card details and account passwords were not accessed, and the retailer's website and app remained operational.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 6,
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "GB"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "454110",
+    "victim_id": "ASOS"
+  }
+}

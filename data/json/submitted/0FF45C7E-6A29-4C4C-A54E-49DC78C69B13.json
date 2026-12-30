@@ -1,0 +1,124 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Bank"
+        },
+        {
+          "variety": "Payment"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "data_total": 3756469,
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "F2ED7BC5-5AA0-3C2B-B65C-CC536C5FEB55",
+  "notes": "AWS environment accessed Mar 10-16 2026 (one source says 2025; SEC/HHS filings point to 2026). Coded the more specific Exploit vuln tag. Industry set to partner; NAICS 62 tag describes clients. #24374 (Brookhaven ENT) is the same CareCloud incident.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Hacking results in data loss"
+      }
+    ],
+    "github": "24272, 24374",
+    "master_id": "0FF45C7E-6A29-4C4C-A54E-49DC78C69B13",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 49
+  },
+  "reference": "https://www.ad-hoc-news.de/wissenschaft/carecloud-datenpanne-3-75-millionen-personen-betroffen/70025716; https://www.yahoo.com/news/us/articles/carecloud-confirms-breach-affects-3-054700134.html; https://www.hipaajournal.com/july-2026-healthcare-data-breach-report/; https://www.hipaajournal.com/midwest-spine-brain-institute-3c-care-systems-breach/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"CareCloud, an IT service provider for the healthcare sector, disclosed a significant security breach of its Amazon Web Services cloud environment affecting 3.75 million individuals. Unauthorized actors gained access to the company's cloud infrastructure between March 10\u201316, 2026, and exfiltrated sensitive medical records, personally identifiable information (names, addresses, Social Security numbers), driver's license and passport data, and banking details. The breach was discovered through forensic investigation months after the incident, and CareCloud notified affected individuals and offered identity protection services through IDX. The incident represents one of 2026's largest healthcare data breaches to date in terms of record volume and data sensitivity.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 10,
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "541511",
+    "secondary": {
+      "amount": 3,
+      "victim_id": [
+        "Aesto Health; 541511",
+        "OSF Healthcare System; 622110",
+        "Brookhaven ENT Allergy and Facial Surgery; 621111"
+      ]
+    },
+    "state": "NJ",
+    "victim_id": "CareCloud"
+  }
+}

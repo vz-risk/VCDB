@@ -1,0 +1,123 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "46549B50-611F-41EA-957D-DDB3BD57BAC7",
+  "notes": "2023 MOVEit/Cl0p incident; this issue is settlement (impact) news and the incident is probably already in VCDB. Consider setting repeat to ignore.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2024,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Vulnerability exploited"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data  stolen"
+      }
+    ],
+    "github": "23140",
+    "master_id": "29818363-77AA-4D43-A64E-C6213CF7F263",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 24
+  },
+  "reference": "https://dailyhodl.com/2026/03/22/billion-dollar-bank-handing-2400000-to-customers-and-attorneys-in-settlement-over-data-breach-that-impacted-204291-people/; https://infobytes.orrick.com/wp-content/uploads/2448000-2448949-https-ecf-mad-uscourts-gov-doc1-095113517557-1.pdf",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"The Nebraska-based Union Bank and Trust Company (UBT) has [agreed]( to shell out $2.4 million to settle a class action lawsuit accusing the lender of failing to implement or maintain adequate data security measures to protect customers\u2019 private information.\n\nAccording to the lawsuit, the \u201cCL0P Ransomware Gang\u201d committed a cyberattack in May 2023 that exploited the bank\u2019s third-party MOVEit file-transfer software, developed by Progress Software Inc., to gain access to customers\u2019 personal information.\n\nProgress warned the bank of an \u201cunauthenticated SQL vulnerability that could allow unauthorized actors to escalate user privileges and access UBT\u2019s MOVEit Transfer environment.\u201d\n\nOnce notified, UBT took \u201cMOVEit offline and installed patches to fix the vulnerability.\u201d However, the bank\u2019s investigation found that personal information of about 204,291 customers \u201chad been potentially taken\u201d before the vulnerability was fixed.\n\nUBT denies the allegations and any liability, but says it has agreed to settle the matter. The settlement is pending court approval.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "month": 5,
+      "year": 2023
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Union Bank and Trust Company; 522110"
+      ]
+    },
+    "state": "MA",
+    "victim_id": "Progress Software (MOVEit)"
+  }
+}

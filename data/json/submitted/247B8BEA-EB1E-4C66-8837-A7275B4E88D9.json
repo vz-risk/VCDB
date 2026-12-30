@@ -1,0 +1,106 @@
+{
+  "action": {
+    "error": {
+      "variety": [
+        "Publishing error"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "internal": {
+      "motive": [
+        "NA"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "29799A6D-8AE6-B481-E579-6C705E4C34A2",
+  "notes": "Active access key leaked on a public website Jun 27 2025, found Aug 14 2026; DHMP says it may have been used, so Potentially. 238,083 is DHMP only. June 2025 puts this in dbir_year 2026 (issue is tagged Priority 2026).",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2026,
+    "event_chain": [
+      {
+        "action": "err",
+        "actor": "int",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Private data available on public server by accident"
+      }
+    ],
+    "github": "24617",
+    "master_id": "247B8BEA-EB1E-4C66-8837-A7275B4E88D9",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 79
+  },
+  "reference": "https://www.claimdepot.com/data-breach/denver-health-medical-plan-2026; https://www.denverhealthmedicalplan.org/sites/default/files/resources/document/Denver%20Health_News%20Release_DHMP%20SquareML%20Security%20Incident_FINAL%2010.2.26.pdf; https://www.securityweek.com/vendor-key-leak-puts-data-of-238000-denver-health-plan-members-at-risk/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"Denver Health Medical Plan, a Colorado-based nonprofit health insurer, disclosed a breach affecting 238,083 individuals resulting from SquareML's accidental public exposure of an active access key on June 27, 2025. The credentials remained publicly accessible for nearly 14 months until discovered on August 14, 2026 and deactivated four days later. Although the compromised account was read-only, the exposed database contained PII (names, dates of birth, addresses, demographic data) and PHI (health metrics, plan eligibility, provider information, hospital records). Denver Health reported the incident to HHS on October 1, 2026.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 27,
+      "month": 6,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Denver Health Medical Plan; 524114"
+      ]
+    },
+    "victim_id": "SquareML"
+  }
+}

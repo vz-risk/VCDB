@@ -1,0 +1,145 @@
+{
+  "action": {
+    "malware": {
+      "result": [
+        "Deploy payload",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "6AF38882-0F9F-F412-1C4A-799AD70B8831",
+  "notes": "Unsafe ransomware gang posted Deutsche Bank employee records; the bank confirmed the incident was at an external provider of a sales-partner incentive platform.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Malware installed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data copied"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Encryption triggered"
+      }
+    ],
+    "github": "23652",
+    "master_id": "48A01192-4153-48BB-AB1E-BAE3D5DAC94F",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 126
+  },
+  "reference": "https://cybernews.com/security/deutsche-bank-ransomware-data-breach/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"The Unsafe ransomware gang claimed to have breached Deutsche Bank and posted alleged employee database records on a dark web leak site, including email addresses, password hashes, physical addresses, and internal database records. Deutsche Bank confirmed a cybersecurity incident at an external service provider operating a marketing and incentive platform for sales partners in Germany, though the bank stated there was no evidence of unauthorized access to its own networks. The stolen employee data could be exploited in phishing attacks, offline password cracking, or used for further infrastructure compromise. The Unsafe ransomware gang operates a ransomware-as-a-service model using double extortion tactics and has resurfaced aggressively in 2026 after going quiet in 2024\u20132025.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "DE"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "541613",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Deutsche Bank; 522110"
+      ]
+    },
+    "victim_id": "Unnamed Partner (marketing and incentive platform provider)"
+  }
+}

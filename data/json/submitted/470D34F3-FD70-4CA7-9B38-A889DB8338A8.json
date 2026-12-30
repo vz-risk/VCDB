@@ -1,0 +1,121 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "unknown": true
+  },
+  "incident_id": "1FB48785-5BA6-8632-88A4-B09217067B0C",
+  "notes": "Hudson Rock traced the Context.ai compromise to an employee infostealer infection; OAuth token then used against Vercel. ShinyHunters attribution per BleepingComputer; data offered for sale.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "23237",
+    "master_id": "470D34F3-FD70-4CA7-9B38-A889DB8338A8",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 27
+  },
+  "reference": "https://www.darkreading.com/application-security/vercel-employees-ai-tool-access-data-breach; https://www.cybersecuritydive.com/news/vercel-customers-targeted-after-third-party-tool-compromised/817949/; https://www.techtarget.com/searchsecurity/news/252516048/Stolen-Oauth-tokens-lead-to-dozens-of-breached-GitHub-repos; https://vercel.com/kb/bulletin/vercel-april-2026-security-incident; https://www.hudsonrock.com/blog/6335/; https://techcrunch.com/2026/04/20/app-host-vercel-confirms-security-incident-says-customer-data-was-stolen-via-breach-at-context-ai/; https://www.coindesk.com/tech/2026/04/20/hack-at-vercel-sends-crypto-developers-scrambling-to-lock-down-api-keys; https://www.bleepingcomputer.com/news/security/vercel-confirms-breach-as-hackers-claim-to-be-selling-stolen-data/; https://www.kaseya.com/blog/phishing-campaigns-abusing-vercels-free-hosting-platform/; https://www.theverge.com/tech/917523/vercel-says-some-customer-data-stolen-before-the-breach",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"In a cascading illustration of unintended consequences, threat actors compromised an AI tool vendor, then used that access this past weekend to compromise software security vendor Vercel, and possibly other organizations, downstream.\n\nVercel yesterday disclosed it [was breached]( via a third-party AI tool, Context.ai. While Vercel is not a Context customer, the attacker appears to have used a [compromised OAuth token]( belonging to a Vercel employee who signed up for Context\u2019s AI Office Suite using their Vercel Google Workspace account, granting \"Allow All\" permissions in the process.\n\nIn a [security bulletin]( on its website, Vercel said that this \"enabled [the attacker] to gain access to some Vercel environments and environment variables that were not marked as 'sensitive,'\" the company said in its online statement.\n\nAs Hudson Rock pointed out in [a blog post]( the Context attack was apparently caused by an employee downloading cheats for the popular online game Roblox, and one of these scripts apparently contained an infostealer.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "month": 4,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Vercel; 518210"
+      ]
+    },
+    "victim_id": "Context.ai"
+  }
+}

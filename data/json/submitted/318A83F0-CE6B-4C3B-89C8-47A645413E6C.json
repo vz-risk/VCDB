@@ -1,0 +1,135 @@
+{
+  "action": {
+    "malware": {
+      "result": [
+        "Deploy payload"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "467F64BA-D1FB-9509-5D46-6CA8C4507D7C",
+  "notes": "Database server hosted by Cloud4C encrypted; data on 35,000 companies decrypted within two days. No evidence of exfiltration, so Potentially. Pipeline summary says 2024 but New Indian Express dates it Oct 2026.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Malware installed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data copied"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Encryption triggered"
+      }
+    ],
+    "github": "24649",
+    "master_id": "318A83F0-CE6B-4C3B-89C8-47A645413E6C",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 83
+  },
+  "reference": "https://timesofindia.indiatimes.com/city/hyderabad/tg-ipass-recovers-data-after-ransomware-attack/articleshow/135197177.cms; https://www.newindianexpress.com/states/telangana/2026/Oct/25/tg-ipass-portal-fails-ransomware-attack-test",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"TG-iPASS, Telangana's single-window business clearance portal operated by the state industries department, suffered a ransomware attack on October 22, 2024, when unknown cybercriminals breached security systems and encrypted data relating to 28,000 registered companies and 7,000 companies seeking license renewal. The attackers left contact information but did not specify a ransom amount. Department officials, with assistance from the Telangana Cyber Security Bureau, successfully decrypted all affected data within two days with no data loss reported. The portal's database server was hosted by vendor Cloud4C, and the incident was registered as a criminal case under IT Act sections 43 and 66.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 22,
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "IN"
+    ],
+    "employee_count": "1001 to 10000",
+    "government": [
+      "NA"
+    ],
+    "industry": "518210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "TG-iPASS (Telangana Industries Department); 926110"
+      ]
+    },
+    "victim_id": "Cloud4C"
+  }
+}

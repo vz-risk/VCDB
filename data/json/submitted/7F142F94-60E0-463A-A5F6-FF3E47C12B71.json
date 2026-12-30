@@ -1,0 +1,137 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    },
+    "malware": {
+      "variety": [
+        "Capture stored data"
+      ],
+      "vector": [
+        "Direct install"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - VM host"
+      },
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        },
+        {
+          "variety": "Internal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "FCDECBB2-5AB1-58AF-D7B9-576FDA8ACAC6",
+  "notes": "Perspective: the flaw was in ISPsystem's VMmanager 6, exploited at FirstVDS (discovered Sat Oct 17 2026) to read customer server disks.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Vulnerability exploited"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data  stolen"
+      }
+    ],
+    "github": "24585",
+    "master_id": "7F142F94-60E0-463A-A5F6-FF3E47C12B71",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 169
+  },
+  "reference": "https://therecord.media/russia-cyberattack-firstvds-cloud",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Hackers exploited a vulnerability in VMmanager 6 (a virtualization management platform developed by ISPsystem) to breach FirstVDS, a Russian hosting provider operating since 2002. The attackers deployed malware that mounted customer virtual server disks in read-only mode, allowing them to exfiltrate passwords, cloud service credentials, configuration files, cryptocurrency wallets, and other sensitive data without disrupting normal operations or leaving traces on the affected systems. FirstVDS confirmed the attack was discovered on Saturday and disclosed it over the weekend, urging affected customers to change passwords and reset credentials. The company disabled external access to the vulnerable management system and ISPsystem released patches, though the vulnerability was not fully fixed as of the article date.",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 17,
+      "month": 10,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "RU"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "FirstVDS; 518210"
+      ]
+    },
+    "victim_id": "ISPsystem"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "SQLi",
+        "Exploit vuln"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "S - Database"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Repurpose"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "8D11594B-636F-BAF6-FEA1-0876CBC267B3",
+  "notes": "CVE-2026-72898 password-reset SQLi exploited against Metabase Cloud Aug 2-6 2026. Tally's issue says 2024 in error.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Vulnerability exploited"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data  stolen"
+      }
+    ],
+    "github": "24263, 24518, 24517",
+    "master_id": "DD06D5A6-A584-4731-B174-660BF5B3179C",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 147
+  },
+  "reference": "https://www.techtimes.com/articles/324060/20260812/metabase-sql-injection-breached-five-companies-exposed-all-connected-database-credentials.htm; https://www.bleepingcomputer.com/news/security/framework-tally-disclose-metabase-data-theft-attacks/; https://www.calcalistech.com/ctechnews/article/p9vtcw5e6",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "A CVSS-10.0 SQL injection vulnerability in Metabase's password-reset API endpoint (CVE-2026-72898) allowed unauthenticated attackers to gain full administrator access to self-hosted instances and access connected database credentials. The vulnerability was exploited against Metabase Cloud between August 2\u20136, 2026, affecting Framework (a modular laptop manufacturer) and four other companies. Framework disclosed the breach on August 6, confirming that customer names, email addresses, phone numbers, physical addresses, login IP addresses, and for business customers, company names and tax/EIN identifiers were exposed. CISA formally designated the vulnerability as actively exploited on August 11, 2026. Tally (Aug 3) and Bits of Gold were also hit through the same flaw.",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 2,
+      "month": 8,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "secondary": {
+      "amount": 5,
+      "victim_id": [
+        "Framework Computer; 334111",
+        "Tally; 511210",
+        "Bits of Gold; 523160"
+      ]
+    },
+    "victim_id": "Metabase"
+  }
+}
