@@ -1,0 +1,155 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    },
+    "social": {
+      "target": [
+        "Unknown"
+      ],
+      "variety": [
+        "Extortion"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      },
+      {
+        "variety": "P - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Medical"
+        },
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Alter behavior"
+      ]
+    }
+  },
+  "confidence": "Medium",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Actor disclosure"
+      ]
+    }
+  },
+  "incident_id": "AB51D7A7-E8CD-5FB9-FA86-4CD2BE1BF0A0",
+  "notes": "No template tag on issue; Hacking-ext-extortion inferred from ransom demand. Industry set to partner (health tech, 513210); NAICS 62 tag describes the downstream providers. 1.2M records is attacker claim only. Access windows Nov 4-6 and Nov 14-17 2025.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Server is hacked; data stolen"
+      },
+      {
+        "action": "soc",
+        "actor": "ext",
+        "asset": "ppl",
+        "attribute": "ia",
+        "summary": "Extortion demanded"
+      }
+    ],
+    "github": "22741",
+    "master_id": "EDC42BF5-8C5D-4443-A889-83D90C37C561",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 3,
+    "sub_source": "priority"
+  },
+  "reference": "https://cybernews.com/security/doctor-alliance-breach-allegedly-exposes-patients-health-data/; https://www.govinfosecurity.com/document-tech-firm-hit-as-new-cyber-gang-expands-reach-a-30041; https://www.hipaajournal.com/doctor-alliance-data-breach-claim/; https://www.hipaajournal.com/bayada-home-health-care-doctor-alliance-data-breach/; https://www.hipaajournal.com/minidoka-memorial-hospital-cyberattack/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"Attackers are threatening the healthcare tech firm to pay ransom or they will release over a million records. The alleged stolen data includes sensitive medical data ranging from diagnoses to checkup summaries.\n\nThe cybercriminals announced the attack on a popular data leak forum, which is often utilized to exchange stolen records. The attackers claim that the data was obtained recently and contains over 1.2 million records taken from Doctor Alliance, a healthcare technology firm that provides billing services to physicians.\n\nWe\u2019ve reached out to the company and will update the article once we receive a reply.\n\nMeanwhile, the Cybernews research team investigated the sample attached to the attackers\u2019 post. The team claims that the data sample makes up 200MB of data that includes various medical records, riddled with sensitive personal data such as:\n\n    Prescriptions\n    Treatment plans\n    Check-up summaries\n    Hospital orders\n    Names\n    Health insurance claim numbers\n    Home addresses\n    Phone numbers\n    Diagnoses\n    Doctor names\n\nDoctor Alliance, headquartered in Dallas, works with numerous healthcare organizations in the US, including Intrepid, AccentCare, Carter, Interim, and many others. The company claims to have helped sign millions of medical documents over the past 15 years. \"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 4,
+      "month": 11,
+      "year": 2025
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "11 to 100",
+    "government": [
+      "NA"
+    ],
+    "industry": "513210",
+    "region": [
+      "019021"
+    ],
+    "secondary": {
+      "amount": 3,
+      "victim_id": [
+        "Bayada Home Health Care; 621610",
+        "A Path of Care Home Health and Hospice; 621610",
+        "Team Select Holdings; 621610"
+      ]
+    },
+    "state": "TX",
+    "victim_id": "Doctor Alliance"
+  }
+}

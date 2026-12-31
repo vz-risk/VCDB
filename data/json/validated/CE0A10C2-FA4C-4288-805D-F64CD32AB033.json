@@ -1,0 +1,150 @@
+{
+  "action": {
+    "malware": {
+      "result": [
+        "Deploy payload"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "F3477EDC-F8E9-A4D6-45AB-453C2D0F122F",
+  "notes": "Ransomware on Jul 11 2026 hit utility billing software supplied by Professional Computer Solutions; disclosed Oct 2026. Issue summary year 2024 is a pipeline error.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Malware installed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data copied"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Encryption triggered"
+      }
+    ],
+    "github": "24588",
+    "master_id": "CE0A10C2-FA4C-4288-805D-F64CD32AB033",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 171
+  },
+  "reference": "https://dysruptionhub.com/petersburg-alaska-ransomware-utility-billing/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Petersburg Borough, Alaska experienced a ransomware attack on July 11, 2026 targeting its utility billing software, which the borough disclosed more than three months later in October. The attack exposed customer names and utility account numbers accessible through the affected system, though the borough did not confirm whether attackers actually viewed or copied the data. The borough's technology provider, Professional Computer Solutions, responded to contain and investigate the incident; the FBI and Alaska Department of Public Safety were notified. The borough confirmed that customer financial information (credit cards and banking data) was not stored on the compromised network and therefore was not accessed.",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 11,
+      "month": 7,
+      "year": 2026
+    }
+  },
+  "value_chain": {
+    "cash-out": {
+      "notes": "VERIS 1.3.6: value_chain.development.variety.Cryptocurrency added because action.malware.variety.Ransomware exists.",
+      "variety": [
+        "Cryptocurrency"
+      ]
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "541512",
+    "region": [
+      "019021"
+    ],
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Petersburg Borough; 921190"
+      ]
+    },
+    "state": "AK",
+    "victim_id": "Professional Computer Solutions"
+  }
+}

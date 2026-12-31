@@ -1,0 +1,186 @@
+{
+  "action": {
+    "malware": {
+      "result": [
+        "Deploy payload",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Ransomware"
+      ],
+      "vector": [
+        "Unknown"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Organized crime"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "availability": {
+      "variety": [
+        "Obscuration",
+        "Interruption"
+      ]
+    },
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Software installation"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Customer"
+      ]
+    }
+  },
+  "incident_id": "077F2165-DA67-97CB-3F96-A80938956199",
+  "notes": "No template tag on issue; ransomware template inferred (INC Ransom claimed, data published). Outage first noticed Nov 10 2025 by Great Falls PD. Cedar Rapids link in issue is about card skimmers and was left out.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes - Data ransomed"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Malware installed"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data copied"
+      },
+      {
+        "action": "mal",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "au",
+        "summary": "Encryption triggered"
+      }
+    ],
+    "github": "22797",
+    "master_id": "438BDFB7-6447-4342-8823-AE09D78564E8",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 6,
+    "sub_source": "priority"
+  },
+  "reference": "https://www.wmbfnews.com/2025/11/24/cybersecurity-incident-affects-emergency-alert-tool-used-by-south-carolina-agencies/; https://dcsheriff.net/important-nationwide-codered-outage-data-breach-update/; https://www.eastbridgewaterma.gov/CivicAlerts.aspx?AID=30; https://www.bemidjipioneer.com/news/local/beltrami-county-ends-its-codered-system-after-cyber-attack; https://breached.company/americas-911-systems-under-siege-the-growing-cyber-threat-to-emergency-services/; https://breached.company/nationwide-codered-emergency-alert-system-compromised-inc-ransom-attack-leaves-thousands-without-critical-communication/; https://www.cravencountync.gov/CivicAlerts.aspx?AID=1030; https://www.mysuncoast.com/2025/12/01/emergency-alert-app-suffers-data-breach-city-bradenton-warns/; https://www.newbedfordguide.com/new-bedfords-codered-emergency-alert-system-hit-cyberattack-resident-data-stolen/2025/12/02; https://www.arlingtontx.gov/News-Articles/2025/December/Former-Third-Party-Notification-System-Experiences-Data-Breach; https://therecord.media/emergency-warning-service-offline; https://www.kfvs12.com/2025/11/23/cyber-attack-causes-data-breach-loss-emergency-warnings-jackson-county/?ref=metacurity.com; https://www.firstalert4.com/2025/11/22/codered-users-data-possibly-leaked-city-officials-say/; https://www.kcra.com/article/northern-california-codered-cyberattack-data-leak/69549321; https://www.govtech.com/security/monroe-county-ga-confronts-emergency-alert-system-hack; https://www.wcbu.org/local-news/2025-12-03/security-breach-strikes-east-peorias-emergency-alert-system; https://www.cleveland.com/news/2025/12/cuyahoga-county-urges-readynotify-users-to-change-passwords-after-data-breach.html; https://www.ktvb.com/article/news/local/ada-county-sheriffs-offices-codered-suffers-data-breach-crisis24-company-cyberattack/277-c2451021-4060-4600-a6be-6a209bc80d39; https://franklincountynow.com/news/216612-leverett-code-red-system-hacked-data-stolen/; https://www.wfmynews2.com/article/news/local/code-red-data-breach-davidson-county/83-7598efe7-9572-4466-9eff-9368be40a3f6; https://www.kptv.com/2025/12/09/cybersecurity-incident-leads-potential-data-breach-tigard-codered-subscribers/; https://lbpost.com/news/alert-long-beach-emergency-notification-system-taken-offline-after-data-breach/; https://www.kaaltv.com/news/wabasha-county-emergency-notification-system-targeted-in-security-breach/; https://www.kttc.com/2025/12/11/security-breach-affects-emergency-notification-system-freeborn-county/; https://www.kaaltv.com/news/freeborn-olmsted-counties-emergency-alert-system-targeted-in-november-codered-security-breach/; https://www.kaaltv.com/news/mower-county-emergency-alert-system-targeted-by-nationwide-codered-cyberattack/; https://oag.ca.gov/ecrime/databreach/reports/sb24-617155",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"The South Carolina Emergency Management Division said it and cannot access one of its alert tools after a cybersecurity incident.\n\nSCEMD said there is a nationwide outage of the CodeRED notification system, which is used by emergency management agencies in South Carolina.\n\nThis outage comes after the system\u2019s vendor, Onsolve, reported a cybersecurity incident.\n\n\u201cDue to the outage, SCEMD is currently unable to access FEMA\u2019s Integrated Public Alert and Warning System through the CodeRED platform,\u201d SCEMD said.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 10,
+      "month": 11,
+      "year": 2025
+    }
+  },
+  "value_chain": {
+    "cash-out": {
+      "notes": "VERIS 1.3.6: value_chain.development.variety.Cryptocurrency added because action.malware.variety.Ransomware exists.",
+      "variety": [
+        "Cryptocurrency"
+      ]
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "101 to 1000",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "019021"
+    ],
+    "secondary": {
+      "amount": 28,
+      "victim_id": [
+        "South Carolina Emergency Management Division; 922190",
+        "Dorchester County Sheriff's Office; 922120",
+        "Town of East Bridgewater; 921",
+        "Beltrami County; 921",
+        "Craven County; 921",
+        "City of Bradenton; 921",
+        "City of New Bedford; 921",
+        "City of Arlington; 921",
+        "Sutter County; 921",
+        "Nevada County; 921",
+        "Glenn County; 921",
+        "Town of Truckee; 921",
+        "Yuba County Office of Emergency Services; 922190",
+        "Monroe County GA; 921",
+        "East Peoria; 921",
+        "Cuyahoga County; 921",
+        "Ada County Sheriff's Office; 922120",
+        "Town of Leverett; 921",
+        "Davidson County; 921",
+        "City of Tigard; 921",
+        "City of Long Beach; 921",
+        "Wabasha County; 921",
+        "Freeborn County; 921",
+        "Olmsted County; 921",
+        "Mower County; 921",
+        "Sonoma County Department of Emergency Management; 922190",
+        "Jackson County; 921",
+        "Great Falls Police Department; 922120"
+      ]
+    },
+    "victim_id": "OnSolve (Crisis24)"
+  }
+}

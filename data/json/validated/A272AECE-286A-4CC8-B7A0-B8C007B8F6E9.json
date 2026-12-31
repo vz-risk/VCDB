@@ -1,0 +1,129 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Modify data"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "ECC8AE56-27C4-47E3-B3FD-4A31B12AD42B",
+  "notes": "Stolen Ribon API credentials gave access to customer data at hundreds of BigCommerce stores Sep 13-17 2026, and scripts were injected in a few storefronts. Secondary count is a floor.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "24589",
+    "master_id": "A272AECE-286A-4CC8-B7A0-B8C007B8F6E9",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 172
+  },
+  "reference": "https://www.safestate.com/post/bigcommerce-merchants-hit-by-data-breach-via-ribon-app",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Attackers stole API credentials for Ribon, a third-party app integrated with BigCommerce's platform, gaining unauthorized access to customer data at multiple BigCommerce-powered stores between September 13 and September 17, 2026. The exposed data included customer names, email addresses, phone numbers, and postal addresses across hundreds of affected stores; attackers also injected malicious scripts into a small number of storefronts. BigCommerce confirmed the credential compromise, removed the app from affected stores, and alerted affected merchants directly. Payment card data and passwords were stored separately and were not accessed. Master of Malt, a UK online spirits retailer, publicly disclosed its exposure and reported the incident to the Information Commissioner's Office.",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 13,
+      "month": 9,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "BR"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "019005"
+    ],
+    "secondary": {
+      "amount": 100,
+      "victim_id": [
+        "BigCommerce merchants (hundreds) incl. Master of Malt; 454110"
+      ]
+    },
+    "victim_id": "Ribon"
+  }
+}

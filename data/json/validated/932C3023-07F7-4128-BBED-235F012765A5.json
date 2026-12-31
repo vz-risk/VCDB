@@ -1,0 +1,129 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Web application"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Unknown"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Web application"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Misrepresentation"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "0F0977D7-6125-FD84-987C-F5C2D4911795",
+  "notes": "Own-account case: stolen credentials for Nickey Kehoe's Klaviyo account were used to send an unauthorized email and export customers (Mar 29 2026); Klaviyo itself was not breached.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Use of stolen creds"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data exfiltrated"
+      }
+    ],
+    "github": "23956",
+    "master_id": "932C3023-07F7-4128-BBED-235F012765A5",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 136
+  },
+  "reference": "https://oag.ca.gov/ecrime/databreach/reports/sb24-623979",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"On March 29, 2026, Nickey Kehoe identified unauthorized access to its email service provider Klaviyo, where an attacker sent an unauthorized email and exported customer information. The compromised credentials were removed within 24 hours, and no further unauthorized access was identified. The exposed data included customer names, email addresses, phone numbers, and postal addresses, but did not include payment information, transaction history, or account credentials.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 29,
+      "month": 3,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "511210",
+    "region": [
+      "019021"
+    ],
+    "secondary": {
+      "amount": 1,
+      "victim_id": [
+        "Nickey Kehoe; 442110"
+      ]
+    },
+    "victim_id": "Klaviyo"
+  }
+}

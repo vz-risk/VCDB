@@ -1,0 +1,132 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Unknown"
+      ],
+      "vector": [
+        "Partner"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Unknown"
+      }
+    ],
+    "cloud": [
+      "External Cloud Asset(s)"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Personal"
+        },
+        {
+          "variety": "Internal"
+        },
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "external": {
+      "variety": [
+        "Security researcher"
+      ]
+    }
+  },
+  "incident_id": "E649FF2D-B6C9-EDD8-2B8D-4AC9E5F61384",
+  "notes": "NEEDS YOUR CALL: attacker (TheHatman) used infostealer creds against each company's own Azure tenant, so Microsoft was not itself breached. This may be better as separate incidents or a campaign.",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "attribute": {
+      "confidentiality": {
+        "data_abuse": "Yes"
+      }
+    },
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Hacking results in data loss"
+      }
+    ],
+    "github": "24264",
+    "master_id": "E8919E24-8922-4DA7-9173-A9722062E354",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 47,
+    "sub_source": "priority"
+  },
+  "reference": "https://www.securityweek.com/fortune-500-companies-hit-in-azure-data-theft-campaign/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "\"An external threat actor using the alias 'TheHatman' allegedly stole internal employee directory data from Azure tenants of multiple Fortune 500 companies, including McDonald's (1.7M records), TCS (800K), Vodafone (425K), HCL Technologies (250K), and InterContinental Hotels Group (185K), among others. The attacker used credentials compromised in a targeted infostealer campaign to access the Azure/Entra instances and exfiltrate the data. The exposed information includes employee names, corporate emails, phone numbers, employee IDs, job titles, manager details, and critically, service account and global admin credentials. Hudson Rock identified the stolen data being offered for sale and noted the exposure poses immediate risk for spear-phishing, business email compromise, and privilege escalation attacks.\"",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "US"
+    ],
+    "employee_count": "Over 100000",
+    "government": [
+      "NA"
+    ],
+    "industry": "518210",
+    "region": [
+      "019021"
+    ],
+    "secondary": {
+      "amount": 5,
+      "victim_id": [
+        "McDonald's; 722513",
+        "Tata Consultancy Services; 541512",
+        "Vodafone; 517112",
+        "HCL Technologies; 541512",
+        "InterContinental Hotels Group; 721110"
+      ]
+    },
+    "state": "WA",
+    "victim_id": "Microsoft (Azure)"
+  }
+}

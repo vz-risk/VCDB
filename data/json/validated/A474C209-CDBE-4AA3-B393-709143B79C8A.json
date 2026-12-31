@@ -1,0 +1,124 @@
+{
+  "action": {
+    "hacking": {
+      "result": [
+        "Infiltrate",
+        "Exfiltrate"
+      ],
+      "variety": [
+        "Exploit vuln",
+        "Use of stolen creds"
+      ],
+      "vector": [
+        "Other"
+      ]
+    }
+  },
+  "actor": {
+    "external": {
+      "country": [
+        "Unknown"
+      ],
+      "motive": [
+        "Financial"
+      ],
+      "region": [
+        "000000"
+      ],
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "asset": {
+    "assets": [
+      {
+        "variety": "S - Other"
+      }
+    ],
+    "cloud": [
+      "Unknown"
+    ]
+  },
+  "attribute": {
+    "confidentiality": {
+      "data": [
+        {
+          "variety": "Credentials"
+        }
+      ],
+      "data_disclosure": "Yes",
+      "state": [
+        "Stored"
+      ]
+    },
+    "integrity": {
+      "variety": [
+        "Fraudulent transaction"
+      ]
+    }
+  },
+  "confidence": "High",
+  "discovery_method": {
+    "internal": {
+      "variety": [
+        "Unknown"
+      ]
+    }
+  },
+  "incident_id": "94CB3641-FFB2-E0ED-D741-6CCC98AAF134",
+  "notes": "Not clearly a partner breach: an attacker exploited a third-party security product to get internal credentials and drained $387.5M from hot and warm wallets (Sep 24 2026).",
+  "plus": {
+    "analysis_status": "Reviewed",
+    "analyst": "swidup",
+    "created": "2026-12-30T14:56:41Z",
+    "dbir_year": 2027,
+    "event_chain": [
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "ia",
+        "summary": "Vulnerability exploited"
+      },
+      {
+        "action": "hak",
+        "actor": "ext",
+        "asset": "srv",
+        "attribute": "cp",
+        "summary": "Data  stolen"
+      }
+    ],
+    "github": "24599",
+    "master_id": "A474C209-CDBE-4AA3-B393-709143B79C8A",
+    "modified": "2026-12-30T15:11:39Z",
+    "row_number": 175
+  },
+  "reference": "https://www.infosecurity-magazine.com/news/bitget-restarts-withdrawals-387-5m/",
+  "schema_version": "1.4.2",
+  "security_incident": "Confirmed",
+  "source_id": "vcdb",
+  "summary": "Bitget detected unauthorized transfers totaling approximately $387.5 million from its hot and warm wallet infrastructure on September 24, 2026. The exchange's investigation with Mandiant and SlowMist identified that an attacker exploited a vulnerability in a third-party security product to obtain high-level internal credentials, which were then used to issue fraudulent withdrawal commands that bypassed risk controls. Cold wallets and user account balances remained unaffected. Bitget suspended Bitcoin withdrawals as a security measure, resuming them on September 28 after remediation, with a phased restoration of other withdrawal services scheduled through October 2.",
+  "targeted": "Unknown",
+  "timeline": {
+    "incident": {
+      "day": 24,
+      "month": 9,
+      "year": 2026
+    }
+  },
+  "victim": {
+    "country": [
+      "SC"
+    ],
+    "employee_count": "Unknown",
+    "government": [
+      "NA"
+    ],
+    "industry": "523160",
+    "region": [
+      "002014"
+    ],
+    "victim_id": "Bitget"
+  }
+}
